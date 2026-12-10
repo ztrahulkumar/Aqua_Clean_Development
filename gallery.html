@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery</title>
+    <!--favicon icon-->
+    <link rel="icon" href="IMAGE/f-logo.png" type="image/png" sizes="16x16" />
+    <!-- Google Fonts (Montserrat + Mukta) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Mukta:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/responsive.css" />
+    <!-- Main JS -->
+    <script src="JS/script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- ================= HEADER / NAV ================= -->
+    <section class="logosection sticky-top">
+      <div class="container">
+        <header class="header">
+          <div class="logo-container">
+            <div class="logo">
+              <a href="index.html"
+                ><img src="./IMAGE/Aqua logo.png" alt="Aquaclean Logo"
+              /></a>
+            </div>
+          </div>
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="has-dropdown">
+              <a href="products.html">
+                Products
+                <span class="dropdown-indicator"
+                  ><i class="fas fa-chevron-down"></i
+                ></span>
+              </a>
+              <ul class="dropdown-menu products-dropdown">
+                <div class="mega-menu-column">
+                  <!-- <h4>Industrial Solutions</h4> -->
+                  <li>
+                    <a href="ultrasonic_parts_cleaning_machines.html"
+                      >Ultrasonic cleaning system</a
+                    >
+                  </li>
+                  <li><a href="aqua_prime.html">Aqua Prime</a></li>
+                  <li>
+                    <a href="roto_flood_immersion.html">Roto-Flood</a>
+                  </li>
+                  <li>
+                    <a href="roto_cabinet_washers.html">Roto-Cab</a>
+                  </li>
+                  <li>
+                    <a href="roto_clean_spray_washers.html">Roto-Clean</a>
+                  </li>
+                  <li>
+                    <a href="conveyor_washers.html">Conveyor</a>
+                  </li>
+                  <li>
+                    <a href="carousel_spray_washers.html">Carousel</a>
+                  </li>
+                  <li>
+                    <a href="spray_pretreatment_washers.html">Pre treatment</a>
+                  </li>
+
+                  <li><a href="bin_washers.html">Bin/Tray Washers</a></li>
+                  <li>
+                    <a href="special_purpose_cleaning_machines.html"
+                      >Special Purpose Cleaning Machines</a
+                    >
+                  </li>
+                </div>
+              </ul>
+            </li>
+            <li><a href="capabilities.html">Capabilities</a></li>
+            <li><a href="sectors.html">Sectors</a></li>
+            <li class="has-dropdown">
+              <a href="gallery.html" class="active"> Gallery</a>
+            </li>
+            <li><a href="our_clients.html">Our Clients</a></li>
+            <li><a href="case_studies.html">Case Studies</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li>
+              <a href="contact_us.html" class="contact-btn">Contact Us</a>
+            </li>
+          </ul>
+        </header>
+      </div>
+    </section>
+    <!-- =================END HEADER / NAV ================= -->
+    <section class="ab-banner-container">
+      <div class="p-banner">
+        <div class="all-banner-overlay">
+          <img src="./IMAGE/gallery-banner.webp" class="banner-img" />
+        </div>
+        <div class="p-banner-content container">
+          <!-- Main heading -->
+          <h1 class="p-banner-heading">Gallery</h1>
+        </div>
+      </div>
+    </section>
+    <div class="container py-5">
+      <!-- <h2 class="text-center fw-bold mb-4">Gallery</h2> -->
+
+      <!-- Tabs -->
+      <ul class="nav nav-tabs justify-content-left mb-4 pb-4">
+        <li class="nav-item gallery-tab">
+          <button
+            class="nav-link active"
+            data-bs-toggle="tab"
+            data-bs-target="#parts"
+          >
+            Parts (Cleaned Images)
+          </button>
+        </li>
+        <li class="nav-item gallery-tab">
+          <button
+            class="nav-link"
+            data-bs-toggle="tab"
+            data-bs-target="#machines"
+          >
+            Machines
+          </button>
+        </li>
+      </ul>
+
+      <!-- Tab Content -->
+      <div class="tab-content">
+        <!-- Parts -->
+        <div class="tab-pane fade show active" id="parts">
+          <div class="row g-4 gallery-box-bg" id="partsGallery"></div>
+        </div>
+
+        <!-- Machines -->
+        <div class="tab-pane fade" id="machines">
+          <div class="row g-4 gallery-box-bg" id="machinesGallery"></div>
+        </div>
+      </div>
+    </div>
+    <!-- ================= FOOTER ================= -->
+    <section>
+      <!-- <div class="footer" style="position: relative; width: 100%; background: url('./IMAGE/footer\ bg.png');"> -->
+      <div class="footer">
+        <!-- Chat Icon -->
+        <div class="chat-icon">
+          <a href="#" class="chat-float chat-gradient">
+            <i class="fas fa-comment-dots"></i>
+          </a>
+        </div>
+
+        <div class="footer-overlay container">
+          <div class="logo-cont">
+            <img src="./IMAGE/footer logo.png" alt="logo" />
+            <div class="footer-container">
+              <!-- LEFT -->
+              <div class="footer-about">
+                <p class="details">
+                  20+ years of engineering excellence delivering
+                  high-performance industrial cleaning systems. A
+                  state-of-the-art Pune facility building export-ready solutions
+                  that meet global standards. Empowering industries with
+                  cleaner, safer, and more efficient operations—backed by strong
+                  support.
+                </p>
+
+                <!-- Social Icons (just below subheading) -->
+              </div>
+
+              <!-- MIDDLE -->
+              <div class="footer-links">
+                <h3>Navigation</h3>
+                <ul>
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="about.html">About</a></li>
+                  <li><a href="Products.html">Products</a></li>
+                  <li><a href="sectors.html">Sectors</a></li>
+                  <li><a href="capabilities.html">Capabilities</a></li>
+                  <li><a href="our_clients.html">Our Clients</a></li>
+                  <li><a href="case_studies.html">Case Studies</a></li>
+                  <li><a href="gallery.html">Gallery</a></li>
+                  <li><a href="blog.html">Blog</a></li>
+                  <li><a href="contact_us.html">Contact Us</a></li>
+                </ul>
+              </div>
+              <!-- MIDDLE -->
+              <div class="footer-links">
+                <h3>Follow Us</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://www.linkedin.com/company/aqua-clean-systems-pvt-ltd/"
+                      >LinkedIn</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.instagram.com/aquacleansystemspvtltd/"
+                      >Instagram</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.facebook.com/aquacleansystems20"
+                      >Facebook</a
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <!-- RIGHT -->
+              <div class="official-info">
+                <h3>Official info</h3>
+                <div class="right-info">
+                  <div class="info-item">
+                    <i class="fas fa-map-marker-alt info"></i>
+                    <span>
+                      Plot No. PAP-V-62, MIDC Chakan (Phase II), Vasuli, Khed,
+                      Pune 410501
+                    </span>
+                  </div>
+
+                  <div class="info-item">
+                    <i class="fas fa-envelope info"></i>
+                    <span>info@aquaclean.co.in</span>
+                  </div>
+
+                  <div class="info-item">
+                    <i class="fas fa-phone-alt info"></i>
+                    <span>+91 94220 05642</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="social-icons">
+              <a
+                href="https://www.facebook.com/aquacleansystems20"
+                class="facebook"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/aquacleansystemspvtltd/"
+                class="instagram"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/company/aqua-clean-systems-pvt-ltd/"
+                class="linkedin"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <!-- <a href="#" class="twitter"><i class="fab fa-twitter"></i></a> -->
+              <a href="#" class="youtube"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <div class="copy-right">
+              Copyright © 2025 by Aqua Clean Systems Pvt.Ltd.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Dynamic Images Script -->
+    <script>
+      // 👉 Yaha tum unlimited images add kar sakte ho
+      const partsImages = [
+        "./IMAGE/gallery/parts-1.png",
+        "./IMAGE/gallery/parts-2.png",
+        "./IMAGE/gallery/parts-3.png",
+        "./IMAGE/gallery/parts-4.png",
+        "./IMAGE/gallery/parts-5.png",
+        "./IMAGE/gallery/parts-6.png",
+        "./IMAGE/gallery/parts-7.png",
+        "./IMAGE/gallery/parts-8.png",
+        "./IMAGE/gallery/parts-9.png",
+        "./IMAGE/gallery/parts-10.png",
+        "./IMAGE/gallery/parts-11.png",
+        "./IMAGE/gallery/parts-12.png",
+        "./IMAGE/gallery/parts-13.png",
+        "./IMAGE/gallery/parts-14.png",
+        "./IMAGE/gallery/parts-15.png",
+        "./IMAGE/gallery/parts-16.png",
+      ];
+
+      const machinesImages = [
+        "./IMAGE/gallery/machines-1.png",
+        "./IMAGE/gallery/machines-2.png",
+        "./IMAGE/gallery/machines-3.png",
+      ];
+
+      // Load function
+      function loadImages(images, containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+
+        images.forEach((src) => {
+          const col = document.createElement("div");
+          col.className = "col-lg-3 col-md-4 col-sm-6";
+
+          col.innerHTML = `
+      <img src="${src}" class="img-fluid rounded shadow-sm">
+    `;
+
+          container.appendChild(col);
+        });
+      }
+
+      // Initial load
+      loadImages(partsImages, "partsGallery");
+      loadImages(machinesImages, "machinesGallery");
+    </script>
+  </body>
+</html>

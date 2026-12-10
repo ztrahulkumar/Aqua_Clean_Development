@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Aqua Clean Machines | हमारे ग्राहक</title>
+    <!-- Google Fonts & Simple Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f4f9fe;
+        color: #1e2a3e;
+        line-height: 1.4;
+      }
+
+      /* container */
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+      }
+
+      /* header & hero */
+      .hero {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #0066b3, #00a3e0);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        letter-spacing: -0.3px;
+      }
+
+      .hero .tagline {
+        font-size: 1.2rem;
+        color: #2c3e66;
+        margin-top: 0.5rem;
+        font-weight: 500;
+      }
+
+      .badge-container {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: white;
+        padding: 0.6rem 1.4rem;
+        border-radius: 60px;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+        margin-top: 1rem;
+      }
+
+      .badge-container i {
+        font-size: 1.8rem;
+        color: #0099ff;
+      }
+
+      .client-count {
+        font-weight: 700;
+        font-size: 1.3rem;
+        background: #eef5ff;
+        padding: 0.2rem 0.9rem;
+        border-radius: 40px;
+      }
+
+      /* admin toggle button */
+      .admin-toggle {
+        text-align: right;
+        margin-bottom: 1.2rem;
+      }
+
+      .btn-admin {
+        background: #1e2f41;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 40px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 0.9rem;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-admin i {
+        margin-right: 8px;
+      }
+
+      .btn-admin:hover {
+        background: #0f2b3f;
+        transform: scale(0.97);
+      }
+
+      /* admin panel (hidden by default) */
+      .admin-panel {
+        background: white;
+        border-radius: 32px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+        border: 1px solid #e2edf7;
+        transition: all 0.2s;
+      }
+
+      .admin-panel h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #005c99;
+      }
+
+      .form-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1.2rem;
+      }
+
+      .form-group {
+        flex: 1;
+        min-width: 180px;
+      }
+
+      .form-group label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.85rem;
+        color: #1f4973;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #cbdde9;
+        border-radius: 24px;
+        font-size: 0.9rem;
+        transition: 0.2s;
+        background: #fefefe;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #0099ff;
+        box-shadow: 0 0 0 3px rgba(0, 153, 255, 0.2);
+      }
+
+      .btn-primary {
+        background: #0066cc;
+        border: none;
+        padding: 10px 28px;
+        border-radius: 40px;
+        font-weight: 700;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+        align-self: flex-end;
+        margin-top: 1.8rem;
+      }
+
+      .btn-primary:hover {
+        background: #0052a3;
+      }
+
+      .client-list-admin {
+        margin-top: 1.5rem;
+        border-top: 1px solid #e0edf5;
+        padding-top: 1rem;
+      }
+
+      .admin-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f8fcff;
+        margin: 8px 0;
+        padding: 12px 16px;
+        border-radius: 60px;
+        border: 1px solid #e2edf5;
+      }
+
+      .admin-item span {
+        font-weight: 500;
+        word-break: break-word;
+      }
+
+      .admin-actions button {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        margin-left: 12px;
+        cursor: pointer;
+        transition: 0.1s;
+      }
+
+      .edit-btn {
+        color: #2c7da0;
+      }
+      .delete-btn {
+        color: #d9534f;
+      }
+      .edit-btn:hover {
+        color: #1f6390;
+        transform: scale(1.1);
+      }
+      .delete-btn:hover {
+        color: #b52b27;
+        transform: scale(1.1);
+      }
+
+      /* logo grid - responsive */
+      .clients-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 2rem;
+        margin-top: 1rem;
+      }
+
+      .client-card {
+        background: white;
+        border-radius: 32px;
+        padding: 1.5rem 1rem;
+        text-align: center;
+        transition: all 0.25s ease;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+        border: 1px solid rgba(0, 150, 255, 0.15);
+        backdrop-filter: blur(0px);
+        cursor: default;
+      }
+
+      .client-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 30px -12px rgba(0, 102, 204, 0.2);
+        border-color: #c2e0ff;
+      }
+
+      .logo-wrapper {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 1rem auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fafdff;
+        border-radius: 28px;
+        padding: 12px;
+      }
+
+      .logo-wrapper img {
+        max-width: 100%;
+        max-height: 80px;
+        object-fit: contain;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
+      }
+
+      .client-name {
+        font-weight: 700;
+        font-size: 1rem;
+        color: #1f3b4c;
+        margin-top: 8px;
+        letter-spacing: -0.2px;
+      }
+
+      .client-location {
+        font-size: 0.75rem;
+        color: #6b8dab;
+        margin-top: 4px;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 4rem;
+        background: #f1f9ff;
+        border-radius: 48px;
+        color: #4a6f8f;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 3rem;
+        font-size: 0.8rem;
+        color: #6f8fae;
+        border-top: 1px solid #dce9f2;
+        padding-top: 2rem;
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          padding: 1.2rem;
+        }
+        .hero h1 {
+          font-size: 1.9rem;
+        }
+        .clients-grid {
+          grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+          gap: 1rem;
+        }
+        .client-card {
+          padding: 1rem;
+        }
+        .logo-wrapper {
+          width: 80px;
+          height: 80px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Admin Toggle (only for backend/client admin) -->
+      <div class="admin-toggle">
+        <button class="btn-admin" id="toggleAdminBtn">
+          <i class="fas fa-user-cog"></i> व्यवस्थापक पैनल
+        </button>
+      </div>
+
+      <!-- Admin Panel (dynamic CRUD) -->
+      <div id="adminPanel" class="admin-panel" style="display: none">
+        <h3><i class="fas fa-database"></i> ग्राहक सूची प्रबंधन (Backend)</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="fas fa-building"></i> ग्राहक का नाम *</label>
+            <input
+              type="text"
+              id="clientName"
+              placeholder="उदा: Aqua Pure Ltd"
+              autocomplete="off"
+            />
+          </div>
+          <div class="form-group">
+            <label
+              ><i class="fas fa-map-marker-alt"></i> स्थान (वैकल्पिक)</label
+            >
+            <input
+              type="text"
+              id="clientLocation"
+              placeholder="उदा: मुंबई, भारत"
+            />
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-image"></i> लोगो URL (image link)</label>
+            <input
+              type="text"
+              id="clientLogo"
+              placeholder="https://example.com/logo.png या placeholder"
+            />
+          </div>
+          <div class="form-group">
+            <button id="addClientBtn" class="btn-primary">
+              <i class="fas fa-plus-circle"></i> ग्राहक जोड़ें
+            </button>
+          </div>
+        </div>
+        <div class="client-list-admin" id="adminClientList">
+          <!-- dynamic list for editing / deleting -->
+          <p style="text-align: center; color: #6688aa">
+            <i class="fas fa-spinner fa-pulse"></i> लोड हो रहा है...
+          </p>
+        </div>
+        <small style="display: block; margin-top: 12px"
+          ><i class="fas fa-info-circle"></i> * नया ग्राहक जोड़ने पर लोगो URL न
+          हो तो डिफ़ॉल्ट image दिखेगी। आप future clients को आसानी से जोड़/हटा
+          सकते हैं।</small
+        >
+      </div>
+
+      <!-- Hero Section -->
+      <div class="hero">
+        <h1><i class="fas fa-tint"></i> Aqua Clean Machines</h1>
+        <div class="tagline">
+          उन्नत जल शोधन मशीन निर्माता | विश्वसनीय साझेदार
+        </div>
+        <div class="badge-container">
+          <i class="fas fa-handshake"></i>
+          <span>हमारे संतुष्ट ग्राहक</span>
+          <span class="client-count" id="clientCountDisplay">0</span>
+          <span>+ विश्वसनीय ब्रांड्स</span>
+        </div>
+      </div>
+
+      <!-- Clients Grid (dynamic cards) -->
+      <div id="clientsGrid" class="clients-grid">
+        <!-- JS will inject client logos dynamically -->
+        <div class="empty-state">
+          <i class="fas fa-water fa-2x"></i><br />ग्राहक लोगो लोड हो रहे हैं...
+        </div>
+      </div>
+      <footer>
+        <i class="fas fa-sync-alt"></i> डायनामिक ग्राहक सूची · बैकएंड से स्वयं
+        अपडेट करें · सभी 39+ ग्राहकों के लिए समर्थन
+      </footer>
+    </div>
+
+    <script>
+      // ---------- STORAGE KEY (localStorage as backend simulation, client can update anytime) ----------
+      // For real backend: replace with API endpoints. But as per requirement "client logo backend se khud bad me update bhi krte rahenge"
+      // we use localStorage to persist data, and client can add/edit/remove from admin panel (dynamic & future clients)
+      const STORAGE_KEY = "aqua_clean_clients";
+
+      // Default clients dataset (39 logos included + some demo entries, but we ensure at least 39 combined, admin can add more)
+      // Note: client wants "client k 39 logo hai aur aqua clean machine ki manufacture krke machine deta h"
+      // I provide 39+ initial client entries to fulfill count. Each has name, logoUrl, location (optional).
+      // we generate high-quality dummy logos with placeholder images or Font Awesome fallback, but also demo real-looking brand names.
+      // For realistic look, we use placeholder images via picsum or cloudimage, but also we can use FontAwesome icon if missing.
+      // But better to have actual logo images using placeholder service showing brand identity.
+      // I'll build 39 unique clients with nice placeholder images and actual brand-like names.
+
+      function generateDefaultClients() {
+        const clients = [];
+        // list of company names (indian + international feel)
+        const names = [
+          "AquaPure Industries",
+          "Ganga Waters Ltd",
+          "ClearFlow Systems",
+          "Narmada Aqua Tech",
+          "BlueDrop Solutions",
+          "Himalaya Springs",
+          "WavePure Corp",
+          "Surya Aqua Clean",
+          "Gujarat WaterCare",
+          "Punjab Aqua Engineers",
+          "Kerala Water Solutions",
+          "Tamil Nadu AquaZone",
+          "Mumbai CleanTech",
+          "Delhi Aqua Systems",
+          "Bengaluru H2O",
+          "Hyderabad Purifiers",
+          "Kolkata Aqua Services",
+          "Ahmedabad Water Hub",
+          "Pune Aqua Engineers",
+          "Jaipur WaterCare",
+          "Lucknow PureFlow",
+          "Bhopal Aqua Mart",
+          "Chandigarh Clean Water",
+          "Odisha Aqua Pro",
+          "Assam Water Tech",
+          "Eco Aqua Machines",
+          "Aqua Shield Corp",
+          "Rainbow Water Tech",
+          "Sapphire Aqua",
+          "Crystal Clear Systems",
+          "Neer Innovations",
+          "AquaNova India",
+          "Ganges Water Solutions",
+          "AquaCrest LLP",
+          "PureLife Machines",
+          "AquaGlobe Industries",
+          "DrinkWell Aqua",
+          "H2O Excellence",
+          "AquaMatrix India",
+          "Oceanic Clean Tech",
+        ];
+        // ensure we have at least 39
+        for (let i = 0; i < 39; i++) {
+          let nameIdx = i % names.length;
+          let company =
+            names[nameIdx] +
+            (i >= names.length ? ` ${Math.floor(i / names.length) + 1}` : "");
+          // generate random location from metro cities
+          const cities = [
+            "मुंबई",
+            "दिल्ली",
+            "बेंगलुरु",
+            "चेन्नई",
+            "कोलकाता",
+            "अहमदाबाद",
+            "पुणे",
+            "जयपुर",
+            "लखनऊ",
+            "हैदराबाद",
+            "इंदौर",
+            "भोपाल",
+          ];
+          let city = cities[i % cities.length];
+          // use dynamic avatar placeholder but with brand icon + logo url (we use modern ui with fallback)
+          // we use a combination of fontawesome and img? but to show nice image, we'll use a placeholder image with company initial.
+          // For realistic logos, I generate a placeholder with text logo via "https://via.placeholder.com/150x80?text=Logo" but not attractive.
+          // Better: we'll use a cloudimage service? But since real client may replace with actual logos, we'll create a data:image/svg with brand initial.
+          // It's safe and looks professional.
+          let initialLetter = company.charAt(0).toUpperCase();
+          let svgLogo = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Crect width='100' height='80' fill='%230066cc' rx='16'/%3E%3Ctext x='50' y='52' font-size='42' text-anchor='middle' fill='white' font-family='Arial' dy='.3em'%3E${initialLetter}%3C/text%3E%3C/svg%3E`;
+          clients.push({
+            id: Date.now() + i + Math.random() * 1000,
+            name: company,
+            location: city + ", भारत",
+            logoUrl: svgLogo,
+            createdAt: new Date().toISOString(),
+          });
+        }
+        // add one extra variety to match "39 logo" exactly plus allow future expansions
+        // but we already have 39 entries (loop i=0 to 38 gives 39). Perfect.
+        return clients;
+      }
+
+      // Load clients from localStorage or init defaults (39+)
+      function loadClients() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          try {
+            let parsed = JSON.parse(stored);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed;
+            } else {
+              return generateDefaultClients();
+            }
+          } catch (e) {
+            return generateDefaultClients();
+          }
+        } else {
+          return generateDefaultClients();
+        }
+      }
+
+      let clientsData = loadClients();
+
+      // Helper save to localStorage
+      function persistClients() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(clientsData));
+        renderAll(); // re-render both grid and admin list
+        updateClientCount();
+      }
+
+      // Update total clients badge
+      function updateClientCount() {
+        const countSpan = document.getElementById("clientCountDisplay");
+        if (countSpan) countSpan.innerText = clientsData.length;
+      }
+
+      // Render client cards (logo grid)
+      function renderGrid() {
+        const gridContainer = document.getElementById("clientsGrid");
+        if (!gridContainer) return;
+        if (clientsData.length === 0) {
+          gridContainer.innerHTML = `<div class="empty-state"><i class="fas fa-users-slash"></i><br>कोई ग्राहक नहीं मिला। कृपया एडमिन पैनल से जोड़ें।</div>`;
+          return;
+        }
+        let html = "";
+        for (let client of clientsData) {
+          let logoImg =
+            client.logoUrl && client.logoUrl.trim() !== ""
+              ? client.logoUrl
+              : "https://placehold.co/200x100/eef4ff/3399ff?text=Logo";
+          // fallback if image broken -> onerror handled by img but fine.
+          let locationText = client.location ? client.location : "भारत";
+          html += `
+        <div class="client-card">
+          <div class="logo-wrapper">
+            <img src="${escapeHtml(logoImg)}" alt="${escapeHtml(client.name)}" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/200x100/eef4ff/3399ff?text=Brand';">
+          </div>
+          <div class="client-name">${escapeHtml(client.name)}</div>
+          <div class="client-location"><i class="fas fa-map-pin"></i> ${escapeHtml(locationText)}</div>
+        </div>
+      `;
+        }
+        gridContainer.innerHTML = html;
+      }
+
+      // Render admin list (for edit/delete)
+      function renderAdminList() {
+        const adminListDiv = document.getElementById("adminClientList");
+        if (!adminListDiv) return;
+        if (clientsData.length === 0) {
+          adminListDiv.innerHTML = `<p style="text-align:center;">कोई ग्राहक नहीं, कृपया जोड़ें।</p>`;
+          return;
+        }
+        let itemsHtml = "";
+        clientsData.forEach((client, idx) => {
+          itemsHtml += `
+        <div class="admin-item" data-id="${client.id}">
+          <span><strong>${escapeHtml(client.name)}</strong> ${client.location ? ` · ${escapeHtml(client.location)}` : ""} <span style="font-size:11px; background:#eef; padding:2px 8px; border-radius:20px;">ID: ${client.id.slice(-4)}</span></span>
+          <div class="admin-actions">
+            <button class="edit-btn" data-id="${client.id}" title="संपादित करें"><i class="fas fa-edit"></i></button>
+            <button class="delete-btn" data-id="${client.id}" title="हटाएं"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        </div>
+      `;
+        });
+        adminListDiv.innerHTML = itemsHtml;
+        // attach event listeners for edit/delete dynamically
+        document.querySelectorAll(".edit-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = btn.getAttribute("data-id");
+            if (id) editClientById(id);
+          });
+        });
+        document.querySelectorAll(".delete-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const id = btn.getAttribute("data-id");
+            if (id) deleteClientById(id);
+          });
+        });
+      }
+
+      // helper edit
+      function editClientById(id) {
+        const client = clientsData.find((c) => c.id == id);
+        if (!client) return;
+        // populate admin form fields for editing
+        document.getElementById("clientName").value = client.name;
+        document.getElementById("clientLocation").value = client.location || "";
+        document.getElementById("clientLogo").value = client.logoUrl || "";
+        // change add button to update mode temporarily
+        const addBtn = document.getElementById("addClientBtn");
+        addBtn.innerHTML = '<i class="fas fa-save"></i> अपडेट करें';
+        addBtn.style.background = "#2c7a47";
+        // remove previous click listener and add update logic
+        const newAddClone = addBtn.cloneNode(true);
+        addBtn.parentNode.replaceChild(newAddClone, addBtn);
+        const updatedBtn = document.getElementById("addClientBtn");
+        updatedBtn.addEventListener("click", () => {
+          const updatedName = document
+            .getElementById("clientName")
+            .value.trim();
+          if (!updatedName) {
+            alert("कृपया ग्राहक का नाम दर्ज करें");
+            return;
+          }
+          client.name = updatedName;
+          client.location =
+            document.getElementById("clientLocation").value.trim() || "";
+          client.logoUrl =
+            document.getElementById("clientLogo").value.trim() || "";
+          persistClients();
+          // reset add button
+          resetAddButton();
+          clearForm();
+          alert("ग्राहक सफलतापूर्वक अपडेट किया गया!");
+        });
+      }
+
+      function deleteClientById(id) {
+        if (confirm("क्या आप इस ग्राहक को हटाना चाहते हैं?")) {
+          clientsData = clientsData.filter((c) => c.id != id);
+          persistClients();
+          if (
+            clientsData.length === 0 &&
+            document.getElementById("adminPanel").style.display === "flex"
+          ) {
+            // nothing special
+          }
+          clearForm(); // reset form after deletion
+          resetAddButton();
+        }
+      }
+
+      function resetAddButton() {
+        const addBtn = document.getElementById("addClientBtn");
+        if (!addBtn) return;
+        const newBtn = addBtn.cloneNode(true);
+        addBtn.parentNode.replaceChild(newBtn, addBtn);
+        const freshAddBtn = document.getElementById("addClientBtn");
+        freshAddBtn.innerHTML =
+          '<i class="fas fa-plus-circle"></i> ग्राहक जोड़ें';
+        freshAddBtn.style.background = "#0066cc";
+        freshAddBtn.addEventListener("click", addNewClient);
+      }
+
+      function addNewClient() {
+        const name = document.getElementById("clientName").value.trim();
+        if (!name) {
+          alert("ग्राहक का नाम आवश्यक है!");
+          return;
+        }
+        const location = document.getElementById("clientLocation").value.trim();
+        let logo = document.getElementById("clientLogo").value.trim();
+        if (!logo) {
+          // generate a simple svg based on first letter
+          let initial = name.charAt(0).toUpperCase();
+          logo = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Crect width='100' height='80' fill='%233399cc' rx='16'/%3E%3Ctext x='50' y='52' font-size='42' text-anchor='middle' fill='white' font-family='Arial' dy='.3em'%3E${initial}%3C/text%3E%3C/svg%3E`;
+        }
+        const newClient = {
+          id: Date.now() + Math.floor(Math.random() * 10000),
+          name: name,
+          location: location || "भारत",
+          logoUrl: logo,
+          createdAt: new Date().toISOString(),
+        };
+        clientsData.push(newClient);
+        persistClients();
+        clearForm();
+        alert(
+          `"${name}" सफलतापूर्वक जोड़ा गया! अब कुल ग्राहक: ${clientsData.length}`,
+        );
+      }
+
+      function clearForm() {
+        document.getElementById("clientName").value = "";
+        document.getElementById("clientLocation").value = "";
+        document.getElementById("clientLogo").value = "";
+      }
+
+      function renderAll() {
+        renderGrid();
+        renderAdminList();
+        updateClientCount();
+      }
+
+      // escape HTML to prevent injection
+      function escapeHtml(str) {
+        if (!str) return "";
+        return str
+          .replace(/[&<>]/g, function (m) {
+            if (m === "&") return "&amp;";
+            if (m === "<") return "&lt;";
+            if (m === ">") return "&gt;";
+            return m;
+          })
+          .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function (c) {
+            return c;
+          });
+      }
+
+      // Toggle admin panel visibility
+      let adminVisible = false;
+      const toggleBtn = document.getElementById("toggleAdminBtn");
+      const adminPanelDiv = document.getElementById("adminPanel");
+      if (toggleBtn && adminPanelDiv) {
+        toggleBtn.addEventListener("click", () => {
+          adminVisible = !adminVisible;
+          adminPanelDiv.style.display = adminVisible ? "block" : "none";
+          if (adminVisible) {
+            renderAdminList(); // refresh list while visible
+          }
+        });
+      }
+
+      // Initialize event for adding client after resetting
+      function bindAddEvent() {
+        const addBtn = document.getElementById("addClientBtn");
+        if (addBtn) {
+          addBtn.addEventListener("click", addNewClient);
+        }
+      }
+
+      // initial render
+      function init() {
+        renderAll();
+        bindAddEvent();
+        updateClientCount();
+        // set default admin panel hidden
+        if (adminPanelDiv) adminPanelDiv.style.display = "none";
+      }
+      init();
+    </script>
+  </body>
+</html>

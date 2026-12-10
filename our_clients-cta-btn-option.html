@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Our Clients | Dynamic Logo Grid with Admin Panel</title>
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- AOS Animation Library (lightweight scroll animations) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #eef2f7 100%);
+        padding: 2rem 0 4rem 0;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Our Clients Section */
+      .our-clients-section {
+        max-width: 1400px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Animated Heading with Gradient */
+      .client-heading {
+        font-weight: 800;
+        font-size: 3rem;
+        background: linear-gradient(
+          135deg,
+          #1e293b 0%,
+          #2d3a4e 50%,
+          #1e293b 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shine 3s linear infinite;
+        position: relative;
+        display: inline-block;
+      }
+
+      @keyframes shine {
+        0% {
+          background-position: 0% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      .client-heading:after {
+        content: "";
+        position: absolute;
+        bottom: -12px;
+        left: 0;
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6, #ec489a);
+        border-radius: 4px;
+        animation: expandWidth 0.8s ease-out;
+      }
+
+      @keyframes expandWidth {
+        from {
+          width: 0;
+          opacity: 0;
+        }
+        to {
+          width: 80px;
+          opacity: 1;
+        }
+      }
+
+      .description-text {
+        font-size: 1.15rem;
+        color: #475569;
+        max-width: 780px;
+        line-height: 1.6;
+        margin-top: 1.5rem;
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Client Card with Modern Effects */
+      .client-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(0px);
+        border-radius: 28px;
+        padding: 1.8rem 1rem;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow:
+          0 10px 25px -5px rgba(0, 0, 0, 0.05),
+          0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .client-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(59, 130, 246, 0.1),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .client-card:hover::before {
+        left: 100%;
+      }
+
+      .client-card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.15);
+        border-color: rgba(59, 130, 246, 0.3);
+        background: white;
+      }
+
+      .logo-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 110px;
+        transition: transform 0.3s ease;
+      }
+
+      .client-card:hover .logo-wrapper {
+        transform: scale(1.05);
+      }
+
+      .client-logo-img {
+        max-width: 100%;
+        max-height: 95px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        filter: grayscale(0%);
+        transition: all 0.3s ease;
+      }
+
+      .client-card:hover .client-logo-img {
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+      }
+
+      /* Grid Animation Stagger */
+      .client-card {
+        animation: cardAppear 0.5s ease-out backwards;
+      }
+
+      @keyframes cardAppear {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Admin Panel Toggle Button */
+      .admin-toggle-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1050;
+        background: linear-gradient(135deg, #1f2937, #111827);
+        color: white;
+        border: none;
+        border-radius: 60px;
+        padding: 14px 28px;
+        font-weight: 600;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .admin-toggle-btn:hover {
+        transform: scale(1.05) translateY(-2px);
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        box-shadow: 0 20px 30px -10px rgba(59, 130, 246, 0.4);
+      }
+
+      /* Admin Panel Card */
+      .admin-panel {
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        border-radius: 32px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        animation: slideInUp 0.4s ease-out;
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .admin-panel h4 {
+        font-weight: 800;
+        background: linear-gradient(135deg, #1e293b, #3b82f6);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        border-left: 5px solid #3b82f6;
+        padding-left: 1rem;
+      }
+
+      .logo-preview-sm {
+        max-width: 60px;
+        max-height: 45px;
+        object-fit: contain;
+        border-radius: 12px;
+        transition: transform 0.2s;
+      }
+
+      .logo-preview-sm:hover {
+        transform: scale(1.5);
+        cursor: pointer;
+      }
+
+      /* Table Styling */
+      .admin-table-scroll {
+        max-height: 450px;
+        overflow-y: auto;
+        border-radius: 20px;
+      }
+
+      .admin-table-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .admin-table-scroll::-webkit-scrollbar-track {
+        background: #e2e8f0;
+        border-radius: 10px;
+      }
+
+      .admin-table-scroll::-webkit-scrollbar-thumb {
+        background: #3b82f6;
+        border-radius: 10px;
+      }
+
+      /* Floating particles background */
+      .bg-particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .particle {
+        position: absolute;
+        background: rgba(59, 130, 246, 0.1);
+        border-radius: 50%;
+        animation: float 20s infinite linear;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.5;
+        }
+        90% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .client-heading {
+          font-size: 2.2rem;
+        }
+        .description-text {
+          font-size: 1rem;
+        }
+        .client-card {
+          padding: 1.2rem;
+        }
+        .admin-toggle-btn {
+          padding: 10px 20px;
+          font-size: 0.85rem;
+          bottom: 20px;
+          right: 20px;
+        }
+        .admin-panel {
+          padding: 1.2rem;
+        }
+      }
+
+      /* Loading shimmer effect */
+      @keyframes shimmer {
+        0% {
+          background-position: -1000px 0;
+        }
+        100% {
+          background-position: 1000px 0;
+        }
+      }
+
+      .btn-gradient {
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        border: none;
+        transition: all 0.3s;
+      }
+
+      .btn-gradient:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px -5px rgba(59, 130, 246, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Animated Background Particles -->
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="container our-clients-section">
+      <!-- Heading and Description with Smart Animation -->
+      <div class="row mb-5" data-aos="fade-up" data-aos-duration="800">
+        <div class="col-12 text-center text-md-start">
+          <h1 class="client-heading" id="dynamicHeading">
+            ✨ Our Valued Partners
+          </h1>
+          <p class="description-text" id="dynamicDescription">
+            <i class="fas fa-handshake me-2 text-primary"></i>
+            Join 39+ industry leaders who trust our innovation. From global
+            enterprises to rising stars, we're proud to power their success with
+            cutting-edge solutions and unwavering commitment.
+          </p>
+        </div>
+      </div>
+
+      <!-- Logo Grid: Bootstrap Grid System with Smart Animation -->
+      <div class="row g-4 grid-gutter" id="clientsGridContainer">
+        <!-- Dynamic 39 logos injected here -->
+      </div>
+    </div>
+
+    <!-- Admin Panel (Hidden by default) -->
+    <div id="adminPanelWrapper" style="display: none" class="container mt-5">
+      <div class="admin-panel">
+        <div
+          class="d-flex justify-content-between align-items-center flex-wrap mb-4"
+        >
+          <h4>
+            <i class="fas fa-crown me-2 text-warning"></i> Admin Dashboard —
+            Manage Clients
+          </h4>
+          <button
+            id="closeAdminBtn"
+            class="btn btn-outline-secondary rounded-pill px-4"
+          >
+            <i class="fas fa-times me-1"></i> Close
+          </button>
+        </div>
+        <p class="text-muted small mb-4">
+          <i class="fas fa-magic text-primary me-1"></i>
+          Update heading, description, and manage all 39 client logos. Changes
+          reflect instantly with smooth animations.
+        </p>
+
+        <!-- Heading & Description Editor -->
+        <div class="row mb-4">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold"
+              ><i class="fas fa-heading me-1"></i> Page Heading</label
+            >
+            <input
+              type="text"
+              id="adminHeading"
+              class="form-control rounded-pill"
+              placeholder="e.g., Our Trusted Clients"
+            />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold"
+              ><i class="fas fa-paragraph me-1"></i> Description</label
+            >
+            <textarea
+              id="adminDescription"
+              rows="2"
+              class="form-control rounded-3"
+              placeholder="Write a compelling description..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Logos Management Table -->
+        <div class="admin-table-scroll">
+          <table class="table table-hover align-middle">
+            <thead class="table-light sticky-top">
+              <tr class="text-center">
+                <th style="width: 50px">#</th>
+                <th style="width: 80px">Preview</th>
+                <th>Image URL</th>
+                <th>Alt Text</th>
+                <th style="width: 90px">Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminLogosTableBody">
+              <!-- JS will populate -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="d-flex justify-content-between gap-3 mt-4 flex-wrap">
+          <button
+            id="resetDefaultLogosBtn"
+            class="btn btn-outline-warning rounded-pill px-4"
+          >
+            <i class="fas fa-undo-alt me-2"></i> Reset All 39 Logos
+          </button>
+          <button
+            id="saveChangesBtn"
+            class="btn btn-gradient rounded-pill px-5 text-white"
+          >
+            <i class="fas fa-check-circle me-2"></i> Publish Changes
+          </button>
+        </div>
+        <small class="text-secondary d-block mt-3 text-center">
+          <i class="fas fa-info-circle"></i> Tip: Use any valid image URL. Hover
+          over preview to zoom. All changes save locally in browser.
+        </small>
+      </div>
+    </div>
+
+    <!-- Floating Admin Button -->
+    <button id="toggleAdminBtn" class="admin-toggle-btn">
+      <i class="fas fa-user-shield me-2"></i> Admin Panel
+      <span class="badge bg-danger ms-2 rounded-pill">Live</span>
+    </button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      // Initialize AOS for scroll animations
+      AOS.init({
+        once: true,
+        offset: 50,
+        duration: 600,
+      });
+
+      // Create floating particles background
+      function createParticles() {
+        const particlesContainer = document.getElementById("particles");
+        for (let i = 0; i < 50; i++) {
+          const particle = document.createElement("div");
+          particle.classList.add("particle");
+          const size = Math.random() * 8 + 2;
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+          particle.style.left = `${Math.random() * 100}%`;
+          particle.style.animationDuration = `${Math.random() * 20 + 15}s`;
+          particle.style.animationDelay = `${Math.random() * 15}s`;
+          particle.style.opacity = Math.random() * 0.3;
+          particlesContainer.appendChild(particle);
+        }
+      }
+      createParticles();
+
+      // ==================== DEFAULT 39 CLIENT LOGOS ====================
+      const generateDefaultClients = () => {
+        const logos = [];
+        const companies = [
+          "Google",
+          "Microsoft",
+          "Amazon",
+          "IBM",
+          "Apple",
+          "Meta",
+          "Netflix",
+          "Adobe",
+          "Salesforce",
+          "Oracle",
+          "SAP",
+          "Uber",
+          "Airbnb",
+          "Spotify",
+          "Slack",
+          "Zoom",
+          "Shopify",
+          "Stripe",
+          "PayPal",
+          "Cisco",
+          "Intel",
+          "NVIDIA",
+          "AMD",
+          "Qualcomm",
+          "Tesla",
+          "SpaceX",
+          "LinkedIn",
+          "Twitter",
+          "WhatsApp",
+          "Instagram",
+          "Pinterest",
+          "Snapchat",
+          "TikTok",
+          "Reddit",
+          "Dropbox",
+          "Atlassian",
+          "HubSpot",
+          "Canva",
+          "Figma",
+        ];
+
+        // High-quality real brand logos (using official CDN where possible, fallback to stylish placeholders)
+        const logoUrls = {
+          Google:
+            "https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg",
+          Microsoft:
+            "https://upload.wikimedia.org/wikipedia/commons/9/96/Microsoft_logo_%282012%29.svg",
+          Amazon:
+            "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
+          IBM: "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg",
+          Apple:
+            "https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg",
+          Meta: "https://upload.wikimedia.org/wikipedia/commons/7/7b/Meta_Platforms_Inc._logo.svg",
+          Netflix:
+            "https://upload.wikimedia.org/wikipedia/commons/7/75/Netflix_icon.svg",
+          Adobe:
+            "https://upload.wikimedia.org/wikipedia/commons/8/8d/Adobe_Corporate_Logo.png",
+          Salesforce:
+            "https://upload.wikimedia.org/wikipedia/commons/f/f9/Salesforce.com_logo.svg",
+          Oracle:
+            "https://upload.wikimedia.org/wikipedia/commons/5/50/Oracle_logo.svg",
+        };
+
+        for (let i = 0; i < 39; i++) {
+          const company = companies[i % companies.length];
+          let imgUrl;
+          if (logoUrls[company]) {
+            imgUrl = logoUrls[company];
+          } else {
+            // Create beautiful gradient placeholder with company initial
+            const initial = company.charAt(0).toUpperCase();
+            const colors = [
+              "3b82f6",
+              "8b5cf6",
+              "ec489a",
+              "06b6d4",
+              "10b981",
+              "f59e0b",
+              "ef4444",
+            ];
+            const color = colors[i % colors.length];
+            imgUrl = `https://placehold.co/400x200/${color}/ffffff?text=${initial}&fontsize=60`;
+          }
+          logos.push({
+            id: i + 1,
+            imgUrl: imgUrl,
+            alt: `${company} - Trusted Partner`,
+          });
+        }
+        return logos;
+      };
+
+      let currentClients = generateDefaultClients();
+      let headingText = "✨ Our Valued Partners";
+      let descText =
+        "Join 39+ industry leaders who trust our innovation. From global enterprises to rising stars, we're proud to power their success with cutting-edge solutions and unwavering commitment.";
+
+      // Helper: Escape HTML
+      function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function (m) {
+          if (m === "&") return "&amp;";
+          if (m === "<") return "&lt;";
+          if (m === ">") return "&gt;";
+          return m;
+        });
+      }
+
+      // Render Client Grid with staggered animations
+      function renderClientGrid() {
+        const container = document.getElementById("clientsGridContainer");
+        if (!container) return;
+        let html = "";
+        currentClients.forEach((client, idx) => {
+          const imgSrc =
+            client.imgUrl ||
+            "https://placehold.co/400x200/3b82f6/ffffff?text=Logo";
+          const altText = client.alt || `Client ${idx + 1}`;
+          const animationDelay = (idx % 12) * 0.03;
+          html += `
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex" data-aos="fade-up" data-aos-delay="${animationDelay * 100}" data-aos-duration="500">
+          <div class="client-card w-100">
+            <div class="logo-wrapper">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(altText)}" class="client-logo-img" loading="lazy" 
+                   onerror="this.onerror=null; this.src='https://placehold.co/400x200/ef4444/ffffff?text=Error';">
+            </div>
+          </div>
+        </div>
+      `;
+        });
+        container.innerHTML = html;
+        // Refresh AOS to detect new elements
+        if (typeof AOS !== "undefined") {
+          AOS.refresh();
+        }
+      }
+
+      // Render Admin Table
+      function renderAdminTable() {
+        const tbody = document.getElementById("adminLogosTableBody");
+        if (!tbody) return;
+        let rows = "";
+        currentClients.forEach((client, idx) => {
+          rows += `
+        <tr>
+          <td class="text-center fw-bold">${idx + 1}</td>
+          <td class="text-center">
+            <img src="${escapeHtml(client.imgUrl)}" class="logo-preview-sm" 
+                 onerror="this.src='https://placehold.co/60x45/ccc/333?text=err'">
+          </td>
+          <td>
+            <input type="text" class="form-control form-control-sm admin-img-url" data-index="${idx}" 
+                   value="${escapeHtml(client.imgUrl)}" placeholder="Image URL">
+          </td>
+          <td>
+            <input type="text" class="form-control form-control-sm admin-alt-text" data-index="${idx}" 
+                   value="${escapeHtml(client.alt)}" placeholder="Alt text">
+          </td>
+          <td class="text-center">
+            <button class="btn btn-sm btn-outline-primary reset-single-logo" data-index="${idx}" title="Reset to default">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+          </td>
+        </tr>
+      `;
+        });
+        tbody.innerHTML = rows;
+
+        // Attach event listeners
+        document.querySelectorAll(".admin-img-url").forEach((inp) => {
+          inp.removeEventListener("change", handleImgChange);
+          inp.addEventListener("change", handleImgChange);
+        });
+        document.querySelectorAll(".admin-alt-text").forEach((inp) => {
+          inp.removeEventListener("change", handleAltChange);
+          inp.addEventListener("change", handleAltChange);
+        });
+        document.querySelectorAll(".reset-single-logo").forEach((btn) => {
+          btn.removeEventListener("click", handleSingleReset);
+          btn.addEventListener("click", handleSingleReset);
+        });
+      }
+
+      function handleImgChange(e) {
+        const idx = parseInt(e.target.getAttribute("data-index"));
+        if (!isNaN(idx) && currentClients[idx]) {
+          currentClients[idx].imgUrl =
+            e.target.value.trim() ||
+            "https://placehold.co/400x200/3b82f6/ffffff?text=Logo";
+          renderClientGrid();
+        }
+      }
+
+      function handleAltChange(e) {
+        const idx = parseInt(e.target.getAttribute("data-index"));
+        if (!isNaN(idx) && currentClients[idx]) {
+          currentClients[idx].alt =
+            e.target.value.trim() || `Client ${idx + 1}`;
+          renderClientGrid();
+        }
+      }
+
+      function handleSingleReset(e) {
+        const idx = parseInt(e.target.getAttribute("data-index"));
+        if (!isNaN(idx)) {
+          const defaultLogos = generateDefaultClients();
+          if (defaultLogos[idx]) {
+            currentClients[idx] = { ...defaultLogos[idx] };
+            renderAdminTable();
+            renderClientGrid();
+            showToast("Logo reset successfully!", "success");
+          }
+        }
+      }
+
+      function populateAdminMeta() {
+        const headingInput = document.getElementById("adminHeading");
+        const descInput = document.getElementById("adminDescription");
+        if (headingInput) headingInput.value = headingText;
+        if (descInput) descInput.value = descText;
+      }
+
+      function syncFromAdminForm() {
+        const newHeading = document
+          .getElementById("adminHeading")
+          ?.value.trim();
+        const newDesc = document
+          .getElementById("adminDescription")
+          ?.value.trim();
+        if (newHeading && newHeading !== "") headingText = newHeading;
+        if (newDesc !== undefined) descText = newDesc;
+
+        document.getElementById("dynamicHeading").innerText = headingText;
+        document.getElementById("dynamicDescription").innerHTML =
+          `<i class="fas fa-handshake me-2 text-primary"></i> ${descText}`;
+
+        // Sync from table inputs
+        document.querySelectorAll(".admin-img-url").forEach((inp) => {
+          const idx = parseInt(inp.getAttribute("data-index"));
+          if (!isNaN(idx) && currentClients[idx]) {
+            currentClients[idx].imgUrl =
+              inp.value.trim() || currentClients[idx].imgUrl;
+          }
+        });
+        document.querySelectorAll(".admin-alt-text").forEach((inp) => {
+          const idx = parseInt(inp.getAttribute("data-index"));
+          if (!isNaN(idx) && currentClients[idx]) {
+            currentClients[idx].alt =
+              inp.value.trim() || currentClients[idx].alt;
+          }
+        });
+        renderClientGrid();
+        renderAdminTable();
+      }
+
+      function resetAllLogos() {
+        currentClients = generateDefaultClients();
+        renderClientGrid();
+        renderAdminTable();
+        showToast("All 39 logos restored to defaults!", "info");
+      }
+
+      function showToast(message, type = "success") {
+        // Simple alert replacement with better UI (Bootstrap toast alternative)
+        const toastDiv = document.createElement("div");
+        toastDiv.className =
+          "position-fixed bottom-50 start-50 translate-middle-x bg-dark text-white px-4 py-2 rounded-pill shadow-lg";
+        toastDiv.style.zIndex = "9999";
+        toastDiv.style.animation = "fadeInUp 0.3s ease";
+        toastDiv.innerHTML = `<i class="fas fa-${type === "success" ? "check-circle" : "info-circle"} me-2"></i>${message}`;
+        document.body.appendChild(toastDiv);
+        setTimeout(() => {
+          toastDiv.style.opacity = "0";
+          setTimeout(() => toastDiv.remove(), 500);
+        }, 2000);
+      }
+
+      function publishChanges() {
+        syncFromAdminForm();
+        showToast(
+          "✅ Client page updated! All changes applied with animations.",
+          "success",
+        );
+      }
+
+      let adminVisible = false;
+      function toggleAdminPanel() {
+        const wrapper = document.getElementById("adminPanelWrapper");
+        if (!wrapper) return;
+        adminVisible = !adminVisible;
+        wrapper.style.display = adminVisible ? "block" : "none";
+        if (adminVisible) {
+          renderAdminTable();
+          populateAdminMeta();
+          wrapper.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      // Initialize on load
+      document.addEventListener("DOMContentLoaded", () => {
+        renderClientGrid();
+        renderAdminTable();
+        populateAdminMeta();
+        document.getElementById("dynamicHeading").innerText = headingText;
+        document.getElementById("dynamicDescription").innerHTML =
+          `<i class="fas fa-handshake me-2 text-primary"></i> ${descText}`;
+
+        document
+          .getElementById("toggleAdminBtn")
+          ?.addEventListener("click", toggleAdminPanel);
+        document
+          .getElementById("closeAdminBtn")
+          ?.addEventListener("click", () => {
+            document.getElementById("adminPanelWrapper").style.display = "none";
+            adminVisible = false;
+          });
+        document
+          .getElementById("saveChangesBtn")
+          ?.addEventListener("click", publishChanges);
+        document
+          .getElementById("resetDefaultLogosBtn")
+          ?.addEventListener("click", () => {
+            if (confirm("Reset all 39 client logos to default set?")) {
+              resetAllLogos();
+            }
+          });
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Expertise · Industry Solutions</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            /* background: linear-gradient(145deg, #1a2635, #0f1a24); */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        /* main card */
+        .expertise-card {
+            width: 100%;
+            max-width: 1200px;
+            border-radius: 1.5rem;
+            background: radial-gradient(circle at 20% 30%, #1d3b4f, #0b1a26);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.45);
+            color: white;
+            padding: 2rem;
+        }
+
+        /* tabs container */
+        .tabs-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem;
+            border-radius: 1.5rem;
+            border: 1px solid #3f6f8f60;
+            margin-bottom: 2rem;
+        }
+
+        .tab-item {
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #b3d9ff;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab-item:hover {
+            background: #2c4a66;
+            color: white;
+            border-color: #70b8ff;
+        }
+
+        .tab-item.active {
+            background: #2f5f85;
+            color: white;
+            box-shadow: 0 4px 12px black;
+            border-color: #a0d0ff;
+        }
+
+        /* main heading */
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title span {
+            font-weight: 300;
+            color: #b3e5ff;
+        }
+
+        /* description text */
+        .desc-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: #deefff;
+            max-width: 700px;
+        }
+
+        /* checklist grid - responsive */
+        .check-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: #1e3647cc;
+            backdrop-filter: blur(2px);
+            padding: 0.7rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #6f9fbf4d;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+            font-size: 1rem;
+        }
+
+        .check-item i {
+            color: #99ddff;
+            font-size: 1.4rem;
+            background: #002b3f;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* footer note */
+        .footer-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            padding-top: 1.2rem;
+            border-top: 1px solid #5e8faf80;
+            color: #e3f0fc;
+            max-width: 720px;
+        }
+
+        .footer-text strong {
+            color: white;
+            font-weight: 600;
+        }
+
+        /* content sections */
+        .content-panel {
+            margin-top: 1rem;
+        }
+
+        .industry-content {
+            display: none;
+        }
+
+        .industry-content.active {
+            display: block;
+        }
+
+        /* responsive breakpoints */
+        @media (max-width: 900px) {
+            .tabs-wrapper {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                justify-content: flex-start;
+                scrollbar-width: thin;
+                scrollbar-color: #70b8ff #1e3a4e;
+                border-radius: 40px;
+            }
+            .tabs-wrapper::-webkit-scrollbar {
+                height: 5px;
+            }
+            .tabs-wrapper::-webkit-scrollbar-thumb {
+                background: #70b8ff;
+                border-radius: 10px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .expertise-card {
+                padding: 1.5rem;
+            }
+            .check-grid {
+                grid-template-columns: 1fr; /* stack on mobile */
+            }
+            .tab-item {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="expertise-card">
+        <!-- 8 tabs - exactly as per your requirement -->
+        <div class="tabs-wrapper" id="tabContainer">
+            <button class="tab-item active" data-tab="tab1">Automotive Industry</button>
+            <button class="tab-item" data-tab="tab2">Automated Production Lines</button>
+            <button class="tab-item" data-tab="tab3">Railway Industry</button>
+            <button class="tab-item" data-tab="tab4">Aviation Industry</button>
+            <button class="tab-item" data-tab="tab5">Defence Sector</button>
+            <button class="tab-item" data-tab="tab6">Bins & Trays Cleaning</button>
+            <button class="tab-item" data-tab="tab7">Electrical & Electronics Industry</button>
+            <button class="tab-item" data-tab="tab8">General Engineering</button>
+        </div>
+
+        <!-- content area -->
+        <div class="content-panel">
+            <!-- tab1: Automotive Industry (default active) -->
+            <div id="tab1" class="industry-content active">
+                <h2 class="section-title">Automotive <span>Industry</span></h2>
+                <p class="desc-text">Precision cleaning and design solutions for automotive components, ensuring zero contamination in critical systems.</p>
+                <div class="check-grid">
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Engine parts cleaning</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Transmission components</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Fuel system cleanliness</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Brake system safety</div>
+                </div>
+                <p class="footer-text"><strong>Advanced 3D modelling</strong> ensures perfect fit and function for automotive assemblies.</p>
+            </div>
+
+            <!-- tab2: Automated Production Lines -->
+            <div id="tab2" class="industry-content">
+                <h2 class="section-title">Automated <span>Production Lines</span></h2>
+                <p class="desc-text">Integrated cleaning systems for continuous manufacturing environments with minimal downtime.</p>
+                <div class="check-grid">
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Inline cleaning cells</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Robotic part handling</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Process automation</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Quality monitoring</div>
+                </div>
+                <p class="footer-text"><strong>Seamless integration</strong> with existing production lines for maximum efficiency.</p>
+            </div>
+
+            <!-- tab3: Railway Industry -->
+            <div id="tab3" class="industry-content">
+                <h2 class="section-title">Railway <span>Industry</span></h2>
+                <p class="desc-text">Heavy-duty cleaning solutions for railway components, from brakes to suspension systems.</p>
+                <div class="check-grid">
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Brake component cleaning</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Bearing cleanliness</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Hydraulic systems</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Undercarriage parts</div>
+                </div>
+                <p class="footer-text"><strong>Robust design</strong> for high-volume railway maintenance applications.</p>
+            </div>
+
+            <!-- tab4: Aviation Industry -->
+            <div id="tab4" class="industry-content">
+                <h2 class="section-title">Aviation <span>Industry</span></h2>
+                <p class="desc-text">Certified cleaning processes for critical aircraft components, meeting stringent aviation standards.</p>
+                <div class="check-grid">
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Turbine blade cleaning</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Hydraulic parts</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Landing gear components</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Fuel system parts</div>
+                </div>
+                <p class="footer-text"><strong>Precision engineering</strong> for the highest safety standards in aviation.</p>
+            </div>
+
+            <!-- tab5: Defence Sector -->
+            <div id="tab5" class="industry-content">
+                <h2 class="section-title">Defence <span>Sector</span></h2>
+                <p class="desc-text">Specialised cleaning systems for military equipment and sensitive defence components.</p>
+                <div class="check-grid">
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Optics cleaning</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Weapon system parts</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Communication equipment</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Vehicle components</div>
+                </div>
+                <p class="footer-text"><strong>Secure and reliable</strong> cleaning solutions for defence applications.</p>
+            </div>
+
+            <!-- tab6: Bins & Trays Cleaning -->
+            <div id="tab6" class="industry-content">
+                <h2 class="section-title">Bins & Trays <span>Cleaning</span></h2>
+                <p class="desc-text">Automated washing systems for industrial bins, trays, and containers of all sizes.</p>
+                <div class="check-grid">
+                    <div class="check-item"><i class="fas fa-check-circle"></i> High-pressure washing</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Drying systems</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Conveyor integration</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Chemical dosing</div>
+                </div>
+                <p class="footer-text"><strong>Efficient cleaning</strong> for food, pharmaceutical, and industrial containers.</p>
+            </div>
+
+            <!-- tab7: Electrical & Electronics Industry -->
+            <div id="tab7" class="industry-content">
+                <h2 class="section-title">Electrical & Electronics <span>Industry</span></h2>
+                <p class="desc-text">Precision cleaning for PCBs, connectors, and sensitive electronic assemblies.</p>
+                <div class="check-grid">
+                    <div class="check-item"><i class="fas fa-check-circle"></i> PCB flux removal</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Connector cleaning</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Ionic contamination</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Anti-static processes</div>
+                </div>
+                <p class="footer-text"><strong>Ultra-clean surfaces</strong> for reliable electronic performance.</p>
+            </div>
+
+            <!-- tab8: General Engineering -->
+            <div id="tab8" class="industry-content">
+                <h2 class="section-title">General <span>Engineering</span></h2>
+                <p class="desc-text">Versatile cleaning systems for a wide range of engineering components and materials.</p>
+                <div class="check-grid">
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Machined parts</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Castings & forgings</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Hydraulic components</div>
+                    <div class="check-item"><i class="fas fa-check-circle"></i> Maintenance parts</div>
+                </div>
+                <p class="footer-text"><strong>Flexible solutions</strong> for diverse engineering cleaning requirements.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- simple tab switching script (clean and minimal) -->
+    <script>
+        (function() {
+            const tabs = document.querySelectorAll('.tab-item');
+            const contents = document.querySelectorAll('.industry-content');
+
+            function switchTab(tabId) {
+                // remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+
+                // add active class to selected tab and content
+                const activeTab = document.querySelector(`.tab-item[data-tab="${tabId}"]`);
+                const activeContent = document.getElementById(tabId);
+                
+                if (activeTab) activeTab.classList.add('active');
+                if (activeContent) activeContent.classList.add('active');
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Our Clients | Trusted Partners Grid</title>
+    <!-- Bootstrap 5 CSS (minimal, robust grid system) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6 (free icons for admin panel and fallback) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Google Fonts: optional clean typography -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* minimal custom CSS — only necessary overrides & fine-tuning */
+      * {
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        background: #f9fafc;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+      }
+      /* our client section container */
+      .our-clients-section {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      /* heading area with soft underline */
+      .client-heading {
+        font-weight: 700;
+        font-size: 2.5rem;
+        letter-spacing: -0.02em;
+        color: #1e2a3e;
+        position: relative;
+        display: inline-block;
+      }
+      .client-heading:after {
+        content: "";
+        position: absolute;
+        bottom: -12px;
+        left: 0;
+        width: 70px;
+        height: 4px;
+        background: #3b82f6;
+        border-radius: 4px;
+      }
+      .description-text {
+        font-size: 1.1rem;
+        color: #4b5563;
+        max-width: 760px;
+        line-height: 1.5;
+        margin-top: 1rem;
+      }
+      /* client logo card style — clean, subtle, responsive */
+      .client-card {
+        background: white;
+        border-radius: 24px;
+        padding: 1.5rem;
+        transition: all 0.25s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .client-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.08);
+        border-color: #e2e8f0;
+      }
+      .client-logo-img {
+        max-width: 100%;
+        max-height: 90px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        filter: grayscale(0%);
+        transition: filter 0.2s;
+      }
+      /* optional uniform image container */
+      .logo-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 100px;
+      }
+      /* admin panel toggle button (floating style but minimal) */
+      .admin-toggle-btn {
+        position: fixed;
+        bottom: 28px;
+        right: 28px;
+        z-index: 1050;
+        background: #1f2937;
+        color: white;
+        border: none;
+        border-radius: 60px;
+        padding: 12px 24px;
+        font-weight: 600;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        transition: 0.2s;
+      }
+      .admin-toggle-btn:hover {
+        background: #0f172a;
+        transform: scale(1.02);
+      }
+      /* admin panel card (modal-like panel, but inline for simplicity) */
+      .admin-panel {
+        background: white;
+        border-radius: 28px;
+        box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+        padding: 1.8rem;
+        margin-bottom: 2rem;
+        border: 1px solid #eef2ff;
+        transition: 0.2s;
+      }
+      .admin-panel h4 {
+        font-weight: 700;
+        color: #0f172a;
+        border-left: 5px solid #3b82f6;
+        padding-left: 1rem;
+      }
+      /* logo preview inside admin row */
+      .logo-preview-sm {
+        max-width: 60px;
+        max-height: 40px;
+        object-fit: contain;
+      }
+      .btn-sm-icon {
+        padding: 0.3rem 0.7rem;
+      }
+      /* responsive adjustment for mobile grid */
+      @media (max-width: 768px) {
+        .client-heading {
+          font-size: 2rem;
+        }
+        .description-text {
+          font-size: 1rem;
+        }
+        .client-card {
+          padding: 1rem;
+        }
+        .admin-toggle-btn {
+          padding: 8px 18px;
+          font-size: 0.85rem;
+        }
+      }
+      /* ensure 39 logos grid system using bootstrap classes */
+      .grid-gutter {
+        row-gap: 1.8rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container our-clients-section py-3">
+      <!-- Heading and Description Section (dynamic) -->
+      <div class="row mb-5">
+        <div class="col-12 text-center text-md-start">
+          <h1 class="client-heading" id="dynamicHeading">
+            Trusted by Industry Leaders
+          </h1>
+          <p class="description-text mt-3" id="dynamicDescription">
+            We partner with 39+ renowned global companies that trust our
+            solutions. From startups to Fortune 500, our clientele represents
+            excellence across sectors. Proud to collaborate with innovators
+            worldwide.
+          </p>
+        </div>
+      </div>
+
+      <!-- Logo Grid: Bootstrap 5 grid system (row + cols) -->
+      <div class="row g-4 grid-gutter" id="clientsGridContainer">
+        <!-- JavaScript will dynamically inject 39 logos based on admin data or default dataset -->
+      </div>
+    </div>
+
+    <!-- Admin Panel (hidden by default, toggled via floating button) -->
+    <div
+      id="adminPanelWrapper"
+      style="display: none"
+      class="container mt-4 mb-4"
+    >
+      <div class="admin-panel">
+        <div
+          class="d-flex justify-content-between align-items-center flex-wrap mb-3"
+        >
+          <h4>
+            <i class="fas fa-sliders-h me-2"></i> Admin Panel — Manage Client
+            Logos & Content
+          </h4>
+          <button id="closeAdminBtn" class="btn btn-outline-secondary btn-sm">
+            <i class="fas fa-times"></i> Close
+          </button>
+        </div>
+        <p class="text-muted small">
+          Update heading, description, and manage up to 39 client logos (image
+          URLs + alt text). Changes reflect instantly.
+        </p>
+
+        <!-- Heading & description editor -->
+        <div class="row mb-4">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">Page Heading</label>
+            <input
+              type="text"
+              id="adminHeading"
+              class="form-control"
+              placeholder="e.g., Our Valued Clients"
+            />
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-semibold">Description Text</label>
+            <textarea
+              id="adminDescription"
+              rows="2"
+              class="form-control"
+              placeholder="Write a short description..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Logos Management Table: list all 39 entries with image URL and alt -->
+        <div
+          class="table-responsive"
+          style="max-height: 420px; overflow-y: auto"
+        >
+          <table class="table table-sm table-bordered align-middle">
+            <thead class="table-light sticky-top">
+              <tr>
+                <th>#</th>
+                <th>Logo Preview</th>
+                <th>Image URL (absolute or relative)</th>
+                <th>Alt Text</th>
+                <th style="width: 80px">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminLogosTableBody">
+              <!-- filled dynamically from JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between mt-3">
+          <button id="resetDefaultLogosBtn" class="btn btn-warning btn-sm">
+            <i class="fas fa-undo-alt"></i> Reset to 39 Default Logos
+          </button>
+          <button id="saveChangesBtn" class="btn btn-primary px-4">
+            <i class="fas fa-save"></i> Publish Changes
+          </button>
+        </div>
+        <small class="text-secondary d-block mt-2"
+          ><i class="fas fa-info-circle"></i> Tip: Use any valid image URL (logo
+          should be transparent or white background). Grid will always show
+          exactly 39 clients.</small
+        >
+      </div>
+    </div>
+
+    <!-- Floating button to toggle admin panel -->
+    <button id="toggleAdminBtn" class="admin-toggle-btn">
+      <i class="fas fa-user-cog me-2"></i> Admin Panel
+    </button>
+
+    <script>
+      // ----------------------------------------------
+      // DEFAULT DATASET: 39 CLIENT LOGOS (high quality placeholder logos using reliable brand images & dummy)
+      // To keep professional look, we use placeholders from picsum + some brand logos via CDN,
+      // but all are valid image URLs. Also we provide alt names.
+      // Total 39 unique entries.
+      // ----------------------------------------------
+      const DEFAULT_CLIENTS = (() => {
+        const logos = [];
+        // array of company names for variety
+        const names = [
+          "TechCorp",
+          "Globex",
+          "InnoWave",
+          "Nexus",
+          "Apex Dynamics",
+          "Stellar Solutions",
+          "OmniGroup",
+          "Quantum Leap",
+          "Velocity",
+          "Pinnacle",
+          "ElevateSoft",
+          "BrightBridge",
+          "CodeStream",
+          "DataPulse",
+          "FinEdge",
+          "HealthSync",
+          "EcoSmart",
+          "SafeGuard",
+          "Visionary Labs",
+          "Spark Digital",
+          "CloudForge",
+          "AlphaSoft",
+          "Beacon Global",
+          "Crest Systems",
+          "Diamond Partners",
+          "EliteEdge",
+          "FusionHub",
+          "GreenLeaf",
+          "Horizon Ventures",
+          "Ionic Works",
+          "Jade Innovations",
+          "Krypton Solutions",
+          "Lumina Group",
+          "Momentum AI",
+          "NexGen Dynamics",
+          "OmniSphere",
+          "PrimeStack",
+          "QuantumEdge",
+          "RapidScale",
+        ];
+        // generate 39 logos: using placeholder images (logo style) via Cloudimage / picsum but with colored background?
+        // For best practice, we use a combination of reliable dummy logo generator (via ui-avatars) to show consistent style.
+        // But also we can use simple SVG placeholder but actual client looks professional.
+        // I'll use "https://fakeimg.pl/200x100/3b82f6/ffffff?text=CLIENT+LOGO" plus index to have unique feel.
+        // However for variety, we use a more modern style: "https://placehold.co/200x100/eeeeee/1e293b?text=Brand+Name"
+        // This ensures all 39 logos are visible, customizable. Also includes some FontAwesome inline? But URL is image.
+        for (let i = 0; i < 39; i++) {
+          const company =
+            names[i % names.length] +
+            (i >= names.length ? ` ${Math.floor(i / names.length) + 1}` : "");
+          // create unique but consistent placeholder using "dummyimage" or "placekitten"? Not needed.
+          // Use a clean placeholder with brand name + background gradient: but using reliable placeholder service
+          const logoUrl = `https://placehold.co/280x120/f8fafc/334155?text=${encodeURIComponent(company.substring(0, 12))}+Logo&font=montserrat`;
+          // but this displays text; we want client like style. Alternatively also mix with free svg from font awesome? not needed.
+          // Also we can use different style for better appearance.
+          // Actually to make it look like real client logos, use 'https://fakeimg.pl/200x100/e2e8f0/1e293b?text=💼+${company[0]}'
+          // BUT let's improve: use logo-like images with brand initials.
+          const betterUrl = `https://fakeimg.pl/280x120/ffffff/3b82f6?text=${company.substring(0, 2).toUpperCase()}+&font=lobster`;
+          logos.push({
+            id: i + 1,
+            imgUrl: betterUrl,
+            alt: `${company} official partner`,
+          });
+        }
+        // make small manual tweaks for some realistic brand variety (optional)
+        if (logos[0])
+          logos[0].imgUrl =
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/320px-Google_2015_logo.svg.png";
+        if (logos[1])
+          logos[1].imgUrl =
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Microsoft_logo_%282012%29.svg/320px-Microsoft_logo_%282012%29.svg.png";
+        if (logos[2])
+          logos[2].imgUrl =
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/256px-Amazon_logo.svg.png";
+        if (logos[3])
+          logos[3].imgUrl =
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/320px-IBM_logo.svg.png";
+        if (logos[4])
+          logos[4].imgUrl =
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/200px-Microsoft_logo.svg.png";
+        // but to keep safe from broken images, use fallback onerror? but these are known brands, else fallback.
+        // For remaining we use consistent placeholder with company name but looks like a logo.
+        for (let i = 5; i < 39; i++) {
+          logos[i].imgUrl =
+            `https://placehold.co/280x120/f1f5f9/0f172a?text=${logos[i].alt.split(" ")[0]}+Logo&font=roboto`;
+        }
+        return logos;
+      })();
+
+      // Global state for current clients (array of 39 objects)
+      let currentClients = [...DEFAULT_CLIENTS];
+      let headingText = "Trusted by Industry Leaders";
+      let descText =
+        "We partner with 39+ renowned global companies that trust our solutions. From startups to Fortune 500, our clientele represents excellence across sectors. Proud to collaborate with innovators worldwide.";
+
+      // Helper: Render client grid into DOM (using Bootstrap grid cols: responsive: col-6 col-sm-4 col-md-3 col-lg-2)
+      // For 39 items, grid will auto-adjust: breakpoints: xs:2 cols, sm:3, md:4, lg:6 columns => perfect
+      function renderClientGrid() {
+        const container = document.getElementById("clientsGridContainer");
+        if (!container) return;
+        let html = "";
+        currentClients.forEach((client, idx) => {
+          // additional safety for missing alt or url
+          const imgSrc =
+            client.imgUrl ||
+            "https://placehold.co/280x120/eef2ff/334155?text=Logo+Missing";
+          const altText = client.alt || `Client logo ${idx + 1}`;
+          html += `
+        <div class="col-6 col-sm-4 col-md-3 col-lg-2 d-flex">
+          <div class="client-card w-100">
+            <div class="logo-wrapper">
+              <img src="${imgSrc}" alt="${altText}" class="client-logo-img" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/280x120/f3f4f6/6b7280?text=Update+Logo';">
+            </div>
+          </div>
+        </div>
+      `;
+        });
+        container.innerHTML = html;
+      }
+
+      // Render admin table (39 rows)
+      function renderAdminTable() {
+        const tbody = document.getElementById("adminLogosTableBody");
+        if (!tbody) return;
+        let rows = "";
+        currentClients.forEach((client, idx) => {
+          rows += `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><img src="${escapeHtml(client.imgUrl)}" class="logo-preview-sm" style="max-width:55px; max-height:40px;" onerror="this.src='https://placehold.co/60x40/ccc/333?text=err'"></td>
+          <td><input type="text" class="form-control form-control-sm admin-img-url" data-index="${idx}" value="${escapeHtml(client.imgUrl)}" placeholder="Image URL"></td>
+          <td><input type="text" class="form-control form-control-sm admin-alt-text" data-index="${idx}" value="${escapeHtml(client.alt)}" placeholder="Alt text"></td>
+          <td><button class="btn btn-outline-danger btn-sm reset-single-logo" data-index="${idx}"><i class="fas fa-sync-alt"></i> Reset</button></td>
+        </tr>
+      `;
+        });
+        tbody.innerHTML = rows;
+
+        // Attach event listeners to all input fields
+        document.querySelectorAll(".admin-img-url").forEach((inp) => {
+          inp.removeEventListener("change", handleImgChange);
+          inp.addEventListener("change", handleImgChange);
+        });
+        document.querySelectorAll(".admin-alt-text").forEach((inp) => {
+          inp.removeEventListener("change", handleAltChange);
+          inp.addEventListener("change", handleAltChange);
+        });
+        document.querySelectorAll(".reset-single-logo").forEach((btn) => {
+          btn.removeEventListener("click", handleSingleReset);
+          btn.addEventListener("click", handleSingleReset);
+        });
+      }
+
+      function handleImgChange(e) {
+        const idx = parseInt(e.target.getAttribute("data-index"));
+        if (!isNaN(idx) && currentClients[idx]) {
+          currentClients[idx].imgUrl =
+            e.target.value.trim() ||
+            "https://placehold.co/280x120/eef2ff/334155?text=Logo+Missing";
+          renderClientGrid(); // live preview update
+        }
+      }
+      function handleAltChange(e) {
+        const idx = parseInt(e.target.getAttribute("data-index"));
+        if (!isNaN(idx) && currentClients[idx]) {
+          currentClients[idx].alt =
+            e.target.value.trim() || `Client ${idx + 1}`;
+          renderClientGrid();
+        }
+      }
+      function handleSingleReset(e) {
+        const idx = parseInt(e.target.getAttribute("data-index"));
+        if (!isNaN(idx) && DEFAULT_CLIENTS[idx]) {
+          currentClients[idx] = { ...DEFAULT_CLIENTS[idx] };
+          renderAdminTable();
+          renderClientGrid();
+        }
+      }
+
+      // Helper: escape HTML to avoid XSS
+      function escapeHtml(str) {
+        if (!str) return "";
+        return str
+          .replace(/[&<>]/g, function (m) {
+            if (m === "&") return "&amp;";
+            if (m === "<") return "&lt;";
+            if (m === ">") return "&gt;";
+            return m;
+          })
+          .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function (c) {
+            return c;
+          });
+      }
+
+      // Load admin panel data into form fields (heading, description)
+      function populateAdminMeta() {
+        const headingInput = document.getElementById("adminHeading");
+        const descInput = document.getElementById("adminDescription");
+        if (headingInput) headingInput.value = headingText;
+        if (descInput) descInput.value = descText;
+      }
+
+      // Save from admin panel: heading + description + logos (already in currentClients, but sync from admin inputs)
+      function syncFromAdminForm() {
+        const newHeading = document
+          .getElementById("adminHeading")
+          ?.value.trim();
+        const newDesc = document
+          .getElementById("adminDescription")
+          ?.value.trim();
+        if (newHeading !== undefined && newHeading !== "")
+          headingText = newHeading;
+        if (newDesc !== undefined) descText = newDesc;
+        // Update UI heading & description
+        const headingEl = document.getElementById("dynamicHeading");
+        const descEl = document.getElementById("dynamicDescription");
+        if (headingEl) headingEl.innerText = headingText;
+        if (descEl) descEl.innerText = descText;
+        // logos already synced via input events; but additionally gather from admin table inputs to be safe
+        // sync all current inputs again from admin table values
+        document.querySelectorAll(".admin-img-url").forEach((inp) => {
+          const idx = parseInt(inp.getAttribute("data-index"));
+          if (!isNaN(idx) && currentClients[idx]) {
+            currentClients[idx].imgUrl =
+              inp.value.trim() || currentClients[idx].imgUrl;
+          }
+        });
+        document.querySelectorAll(".admin-alt-text").forEach((inp) => {
+          const idx = parseInt(inp.getAttribute("data-index"));
+          if (!isNaN(idx) && currentClients[idx]) {
+            currentClients[idx].alt =
+              inp.value.trim() || currentClients[idx].alt;
+          }
+        });
+        renderClientGrid();
+        // also re-render admin table to keep consistency
+        renderAdminTable();
+      }
+
+      // reset all logos to default (39 original)
+      function resetAllLogos() {
+        currentClients = DEFAULT_CLIENTS.map((c) => ({ ...c }));
+        renderClientGrid();
+        renderAdminTable();
+      }
+
+      // Toggle admin panel visibility
+      let adminVisible = false;
+      function toggleAdminPanel() {
+        const wrapper = document.getElementById("adminPanelWrapper");
+        if (!wrapper) return;
+        adminVisible = !adminVisible;
+        wrapper.style.display = adminVisible ? "block" : "none";
+        if (adminVisible) {
+          // refresh admin table and meta data to latest state
+          renderAdminTable();
+          populateAdminMeta();
+        }
+      }
+
+      // Save Changes button full publish
+      function publishChanges() {
+        syncFromAdminForm();
+        // Also update meta stored
+        alert(
+          "✅ Client page updated! Heading, description and all 39 logos are refreshed.",
+        );
+        // optional close panel after save?
+      }
+
+      // Event binding once DOM ready
+      document.addEventListener("DOMContentLoaded", () => {
+        renderClientGrid();
+        renderAdminTable();
+        populateAdminMeta();
+        // set heading and description from default
+        document.getElementById("dynamicHeading").innerText = headingText;
+        document.getElementById("dynamicDescription").innerText = descText;
+
+        // Buttons
+        const toggleBtn = document.getElementById("toggleAdminBtn");
+        const closeAdmin = document.getElementById("closeAdminBtn");
+        const saveBtn = document.getElementById("saveChangesBtn");
+        const resetDefaultBtn = document.getElementById("resetDefaultLogosBtn");
+        if (toggleBtn) toggleBtn.addEventListener("click", toggleAdminPanel);
+        if (closeAdmin)
+          closeAdmin.addEventListener("click", () => {
+            if (document.getElementById("adminPanelWrapper"))
+              document.getElementById("adminPanelWrapper").style.display =
+                "none";
+            adminVisible = false;
+          });
+        if (saveBtn) saveBtn.addEventListener("click", publishChanges);
+        if (resetDefaultBtn)
+          resetDefaultBtn.addEventListener("click", () => {
+            if (confirm("Reset all 39 client logos to default set?")) {
+              resetAllLogos();
+              renderClientGrid();
+              renderAdminTable();
+            }
+          });
+        // Also on heading/desc manual, we can live but no need, but publish does it
+      });
+    </script>
+
+    <!-- Ensure Bootstrap JS bundle for any potential interactions (optional) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

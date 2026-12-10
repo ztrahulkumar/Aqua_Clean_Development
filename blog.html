@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog</title>
+    <!--favicon icon-->
+    <link rel="icon" href="IMAGE/f-logo.png" type="image/png" sizes="16x16" />
+    <!-- Google Fonts (Montserrat + Mukta) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Mukta:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/responsive.css" />
+    <!-- Main JS -->
+    <script src="JS/script.js" defer></script>
+  </head>
+
+  <body class="P-Bg">
+    <!-- ================= HEADER / NAV ================= -->
+    <section class="logosection sticky-top">
+      <div class="container">
+        <header class="header">
+          <div class="logo-container">
+            <div class="logo">
+              <a href="index.html"
+                ><img src="./IMAGE/Aqua logo.png" alt="Aquaclean Logo"
+              /></a>
+            </div>
+          </div>
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="has-dropdown">
+              <a href="products.html">
+                Products
+                <span class="dropdown-indicator"
+                  ><i class="fas fa-chevron-down"></i
+                ></span>
+              </a>
+              <ul class="dropdown-menu products-dropdown">
+                <div class="mega-menu-column">
+                  <!-- <h4>Industrial Solutions</h4> -->
+                  <li>
+                    <a href="ultrasonic_parts_cleaning_machines.html"
+                      >Ultrasonic cleaning system</a
+                    >
+                  </li>
+                  <li><a href="aqua_prime.html">Aqua Prime</a></li>
+                  <li>
+                    <a href="roto_flood_immersion.html">Roto-Flood</a>
+                  </li>
+                  <li>
+                    <a href="roto_cabinet_washers.html">Roto-Cab</a>
+                  </li>
+                  <li>
+                    <a href="roto_clean_spray_washers.html">Roto-Clean</a>
+                  </li>
+                  <li>
+                    <a href="conveyor_washers.html">Conveyor</a>
+                  </li>
+                  <li>
+                    <a href="carousel_spray_washers.html">Carousel</a>
+                  </li>
+                  <li>
+                    <a href="spray_pretreatment_washers.html">Pre treatment</a>
+                  </li>
+
+                  <li><a href="bin_washers.html">Bin/Tray Washers</a></li>
+                  <li>
+                    <a href="special_purpose_cleaning_machines.html"
+                      >Special Purpose Cleaning Machines</a
+                    >
+                  </li>
+                </div>
+              </ul>
+            </li>
+            <li><a href="capabilities.html">Capabilities</a></li>
+            <li><a href="sectors.html">Sectors</a></li>
+            <li class="has-dropdown">
+              <a href="gallery.html"> Gallery</a>
+            </li>
+            <li><a href="our_clients.html">Our Clients</a></li>
+            <li><a href="case_studies.html">Case Studies</a></li>
+            <li><a href="blog.html" class="active">Blog</a></li>
+            <li>
+              <a href="contact_us.html" class="contact-btn">Contact Us</a>
+            </li>
+          </ul>
+        </header>
+      </div>
+    </section>
+    <!-- =================END HEADER / NAV ================= -->
+    <section class="banner-container">
+      <div class="p-banner">
+        <div class="all-banner-overlay">
+          <img src="./IMAGE/blog/blog-banner.webp" class="banner-img" />
+        </div>
+        <div class="p-banner-content container">
+          <!-- Main heading -->
+          <h1 class="p-banner-heading">Blog</h1>
+        </div>
+      </div>
+    </section>
+    <!-- =====================blog section================== -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row g-6">
+          <div
+            class="col-lg-6 col-md-6 col-sm-12 text-left mb-5 p-heading-line-box p-heading-section"
+          >
+            <h4 class="fw-bold">Industry Insights & Blogs</h4>
+            <p class="p-0">
+              Stay updated with latest trends in industrial cleaning technology.
+            </p>
+          </div>
+          <div
+            class="col-lg-6 col-md-6 col-sm-12 d-flex justify-content-end mb-4"
+          >
+            <select id="sortFilter" class="form-select w-auto sort-btn">
+              <option value="latest" class="option-text">Latest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="year-2026">Year 2026</option>
+              <option value="year-2025">Year 2025</option>
+            </select>
+          </div>
+        </div>
+        <div class="row g-4" id="blog-render-container"></div>
+
+        <div class="text-center mt-5" id="btn-wrapper" style="display: none">
+          <button id="load-toggle-btn" class="cta-button border-0">
+            View More Blogs
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <section>
+      <!-- <div class="footer" style="position: relative; width: 100%; background: url('./IMAGE/footer\ bg.png');"> -->
+      <div class="footer">
+        <!-- Chat Icon -->
+        <div class="chat-icon">
+          <a href="#" class="chat-float chat-gradient">
+            <i class="fas fa-comment-dots"></i>
+          </a>
+        </div>
+
+        <div class="footer-overlay container">
+          <div class="logo-cont">
+            <img src="./IMAGE/footer logo.png" alt="logo" />
+            <div class="footer-container">
+              <!-- LEFT -->
+              <div class="footer-about">
+                <p class="details">
+                  20+ years of engineering excellence delivering
+                  high-performance industrial cleaning systems. A
+                  state-of-the-art Pune facility building export-ready solutions
+                  that meet global standards. Empowering industries with
+                  cleaner, safer, and more efficient operations—backed by strong
+                  support.
+                </p>
+
+                <!-- Social Icons (just below subheading) -->
+              </div>
+
+              <!-- MIDDLE -->
+              <div class="footer-links">
+                <h3>Navigation</h3>
+                <ul>
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="about.html">About</a></li>
+                  <li><a href="Products.html">Products</a></li>
+                  <li><a href="sectors.html">Sectors</a></li>
+                  <li><a href="capabilities.html">Capabilities</a></li>
+                  <li><a href="our_clients.html">Our Clients</a></li>
+                  <li><a href="case_studies.html">Case Studies</a></li>
+                  <li><a href="gallery.html">Gallery</a></li>
+                  <li><a href="blog.html">Blog</a></li>
+                  <li><a href="contact_us.html">Contact Us</a></li>
+                </ul>
+              </div>
+              <!-- MIDDLE -->
+              <div class="footer-links">
+                <h3>Follow Us</h3>
+                <ul>
+                  <li>
+                    <a
+                      href="https://www.linkedin.com/company/aqua-clean-systems-pvt-ltd/"
+                      >LinkedIn</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.instagram.com/aquacleansystemspvtltd/"
+                      >Instagram</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.facebook.com/aquacleansystems20"
+                      >Facebook</a
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <!-- RIGHT -->
+              <div class="official-info">
+                <h3>Official info</h3>
+                <div class="right-info">
+                  <div class="info-item">
+                    <i class="fas fa-map-marker-alt info"></i>
+                    <span>
+                      Plot No. PAP-V-62, MIDC Chakan (Phase II), Vasuli, Khed,
+                      Pune 410501
+                    </span>
+                  </div>
+
+                  <div class="info-item">
+                    <i class="fas fa-envelope info"></i>
+                    <span>info@aquaclean.co.in</span>
+                  </div>
+
+                  <div class="info-item">
+                    <i class="fas fa-phone-alt info"></i>
+                    <span>+91 94220 05642</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="social-icons">
+              <a
+                href="https://www.facebook.com/aquacleansystems20"
+                class="facebook"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/aquacleansystemspvtltd/"
+                class="instagram"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a
+                href="https://www.linkedin.com/company/aqua-clean-systems-pvt-ltd/"
+                class="linkedin"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <!-- <a href="#" class="twitter"><i class="fab fa-twitter"></i></a> -->
+              <a href="#" class="youtube"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <div class="copy-right">
+              Copyright © 2025 by Aqua Clean Systems Pvt.Ltd.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- =================END FOOTER ================= -->
+
+    <script>
+      const blogData = [
+        {
+          id: 1,
+          title:
+            "Importance of Industrial Component Cleaning in Modern Manufacturing",
+          date: "April 6, 2026",
+          dateObj: new Date("2026-04-06"),
+          img: "./IMAGE/blog/blog-1.webp",
+          desc: "In today’s competitive manufacturing environment, precision and quality are non-negotiable.",
+          link: "./blog_individuals_1.html",
+        },
+        {
+          id: 2,
+          title: "How Customized Cleaning Machines Improve Efficiency",
+          date: "April 5, 2026",
+          dateObj: new Date("2026-04-05"), // ✅ FIXED
+          img: "./IMAGE/blog/blog-2.webp",
+          desc: "Standard cleaning solutions may not always meet the unique requirements of every component.",
+          link: "./blog_individuals_2.html",
+        },
+        {
+          id: 3,
+          title:
+            "Automation in Industrial Cleaning – The Future of Manufacturing",
+          date: "March 20, 2026",
+          dateObj: new Date("2026-03-20"), //
+          img: "./IMAGE/blog/blog-3.webp",
+          desc: "Automation is transforming every aspect of manufacturing.",
+          link: "./blog_individuals_3.html",
+        },
+        {
+          id: 4,
+          title: "Industrial Parts Cleaning Machine India – Complete Guide",
+          date: "April 6, 2026",
+          dateObj: new Date("2025-04-06"), // ✅ FIXED
+          img: "./IMAGE/blog/blog-4.webp",
+          desc: "Complete guide for manufacturers.",
+          link: "./blog_individuals_4.html",
+        },
+        {
+          id: 5,
+          title: "Top Industrial Parts Cleaning Machine Manufacturers in India",
+          date: "April 5, 2026",
+          dateObj: new Date("2026-04-05"), // ✅ FIXED
+          img: "./IMAGE/blog/blog-5.webp",
+          desc: "Choosing the right partner is critical.",
+          link: "./blog_individuals_5.html",
+        },
+        {
+          id: 6,
+          title:
+            "Benefits of Using Industrial Component Cleaning Machines in India",
+          date: "March 20, 2026",
+          dateObj: new Date("2026-03-20"), // ✅ FIXED
+          img: "./IMAGE/blog/blog-6.webp",
+          desc: "Improving efficiency and global standards.",
+          link: "./blog_individuals_6.html",
+        },
+      ];
+
+      let isExpanded = false;
+      const limit = 6;
+      const container = document.getElementById("blog-render-container");
+      const toggleBtn = document.getElementById("load-toggle-btn");
+      const btnWrapper = document.getElementById("btn-wrapper");
+
+      let currentFilter = "latest";
+
+      function getFilteredData() {
+        let filtered = [...blogData];
+
+        if (currentFilter === "latest") {
+          filtered.sort((a, b) => b.dateObj - a.dateObj);
+        } else if (currentFilter === "oldest") {
+          filtered.sort((a, b) => a.dateObj - b.dateObj);
+        } else if (currentFilter.startsWith("year-")) {
+          const year = currentFilter.split("-")[1];
+          filtered = filtered.filter(
+            (blog) => blog.dateObj.getFullYear() == year,
+          );
+        }
+
+        return filtered;
+      }
+
+      function renderBlogs(showAll = false) {
+        const filteredData = getFilteredData();
+
+        const dataToRender = showAll
+          ? filteredData
+          : filteredData.slice(0, limit);
+
+        const htmlContent = dataToRender
+          .map(
+            (blog) => `
+        <div class="col-lg-4 col-md-6">
+          <div class="card blog-card-bg h-100 border-0 shadow-sm hover-shadow transition">
+
+            <div class="position-relative overflow-hidden rounded-top">
+              <img src="${blog.img}" class="card-img-top" alt="${blog.title}">
+
+              <span class="position-absolute top-0 start-0 m-3 badge blog-badge bg-white rounded-pill px-3 text-dark shadow-sm">
+                ${blog.dateObj.toLocaleDateString("en-US", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </span>
+            </div>
+
+            <div class="card-body p-0 py-4">
+              <h5>${blog.title}</h5>
+              <p class="text-muted small">${blog.desc}</p>
+
+              <a href="${blog.link}" class="nav-link w-50 text-center p-2 m-0">Read More</a>
+            </div>
+
+          </div>
+        </div>
+      `,
+          )
+          .join("");
+        container.innerHTML = htmlContent;
+      }
+      // ========================================
+      document.getElementById("sortFilter").addEventListener("change", (e) => {
+        currentFilter = e.target.value;
+        isExpanded = false;
+        toggleBtn.textContent = "View More Blogs";
+        renderBlogs(false);
+      });
+
+      if (blogData.length > limit) {
+        btnWrapper.style.display = "block";
+      }
+
+      toggleBtn.addEventListener("click", () => {
+        isExpanded = !isExpanded;
+        renderBlogs(isExpanded);
+        toggleBtn.textContent = isExpanded ? "View Less" : "View More Blogs";
+      });
+
+      renderBlogs();
+    </script>
+  </body>
+</html>

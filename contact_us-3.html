@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqua Clean Systems • contact</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Font: Outfit (modern, clean) -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #f4f7fc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            color: #162b3a;
+        }
+
+        .contact-wrapper {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* main container — glassy, light, with smooth corners */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+            box-shadow: 0 40px 70px -25px rgba(0, 55, 100, 0.3), 0 10px 25px -10px rgba(0, 40, 70, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 2.5rem 2.5rem 2.8rem;
+            transition: all 0.3s;
+        }
+
+        /* headline section */
+        .headline-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            background: #1f6290;
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 6px 12px -6px #0b3b5c;
+        }
+
+        .main-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            background: linear-gradient(145deg, #0d3f62, #1f6a9f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            color: #25475f;
+            max-width: 780px;
+            margin-bottom: 2.8rem;
+            padding: 0 0 0 2rem;
+            border-left: 6px solid #1f6290;
+            background: rgba(31, 98, 144, 0.02);
+            border-radius: 0 0 0 12px;
+        }
+
+        /* two unequal columns: left 4fr / right 5fr (more space for info) */
+        .split-layout {
+            display: grid;
+            grid-template-columns: 4fr 5fr;
+            gap: 2.2rem;
+            align-items: start;
+        }
+
+        /* ========== LEFT CARD — FORM (elevated) ========== */
+        .form-card {
+            background: #ffffff;
+            border-radius: 2.8rem;
+            padding: 2.2rem 2rem;
+            box-shadow: 0 25px 45px -20px #123b57;
+            transition: 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .form-card:hover {
+            box-shadow: 0 30px 50px -18px #0e3f60;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #1f4a6e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.2px;
+        }
+
+        label i {
+            color: #1f6290;
+            font-size: 0.9rem;
+        }
+
+        .required-star {
+            color: #c9372e;
+            font-size: 1.1rem;
+            line-height: 1;
+            margin-left: 2px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.9rem 1.3rem;
+            font-size: 1rem;
+            font-family: 'Outfit', sans-serif;
+            background: #f3f9ff;
+            border: 1.8px solid #dae9f5;
+            border-radius: 1.8rem;
+            outline: none;
+            transition: 0.2s;
+            color: #162b3a;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #1f6290;
+            background: #ffffff;
+            box-shadow: 0 8px 18px -14px #1f6290;
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%231f6290' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.2rem center;
+            background-size: 1.2rem;
+        }
+
+        textarea {
+            border-radius: 1.8rem;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* consent modern block */
+        .consent-modern {
+            background: #e6f0fa;
+            border-radius: 2rem;
+            padding: 1.5rem 1.4rem;
+            margin: 2rem 0 1.8rem;
+            border: 1px solid rgba(255,255,255,0.9);
+            transition: 0.2s;
+        }
+
+        .consent-modern:hover {
+            background: #deecf9;
+        }
+
+        .checkbox-flex {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .checkbox-flex input {
+            width: 1.4rem;
+            height: 1.4rem;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+            accent-color: #1f6290;
+            border-radius: 0.4rem;
+        }
+
+        .checkbox-flex label {
+            font-weight: 400;
+            color: #173f5c;
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        .privacy-short {
+            font-size: 0.85rem;
+            color: #2c577b;
+            margin-top: 0.5rem;
+            padding-left: 2.4rem;
+            opacity: 0.85;
+        }
+
+        .submit-btn {
+            background: linear-gradient(115deg, #0e3d60, #216bA5);
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1.15rem;
+            padding: 1rem 2.2rem;
+            border-radius: 4rem;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            box-shadow: 0 12px 22px -12px #0e3d60;
+            transition: 0.2s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .submit-btn i {
+            transition: transform 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(115deg, #124b74, #2879bb);
+            transform: scale(1.01);
+            box-shadow: 0 20px 28px -12px #0b3e5e;
+        }
+
+        .submit-btn:hover i {
+            transform: translateX(7px);
+        }
+
+        /* ========== RIGHT PANEL — INFO & MAP (bold) ========== */
+        .info-highlight {
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 2.8rem;
+            padding: 2rem 2rem;
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 25px 40px -28px #0d3147;
+            height: fit-content;
+        }
+
+        .address-block {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(2px);
+            padding: 0.8rem 1.2rem;
+            border-radius: 2rem;
+            transition: all 0.2s;
+            border: 1px solid white;
+        }
+
+        .info-row:hover {
+            background: white;
+            transform: translateX(6px);
+            box-shadow: 0 6px 14px -8px #1f6290;
+        }
+
+        .icon-bubble {
+            width: 3.2rem;
+            height: 3.2rem;
+            background: #1f6290;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            box-shadow: 0 10px 15px -8px #0b3857;
+            flex-shrink: 0;
+        }
+
+        .info-content {
+            font-weight: 500;
+        }
+
+        .info-content strong {
+            font-weight: 700;
+            color: #0e3d60;
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 0.1rem;
+        }
+
+        .info-content p {
+            color: #1f3f58;
+        }
+
+        .company-badge {
+            background: #ffffffd6;
+            border-radius: 3rem;
+            padding: 0.6rem 1.5rem;
+            display: inline-block;
+            font-weight: 600;
+            color: #1f6290;
+            border: 1px solid white;
+            margin: 1rem 0 0.5rem;
+            font-size: 1.05rem;
+            box-shadow: 0 6px 12px -8px #1f6290;
+        }
+
+        /* map modern */
+        .map-box {
+            border-radius: 2.5rem;
+            overflow: hidden;
+            margin-top: 2rem;
+            box-shadow: 0 20px 30px -15px #123e5c;
+            border: 3px solid white;
+            height: 230px;
+            transition: 0.25s ease;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .map-box:hover {
+            box-shadow: 0 26px 38px -16px #0a314a;
+        }
+
+        .extra-note {
+            margin-top: 2rem;
+            background: white;
+            border-radius: 3rem;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+            color: #1a4d73;
+            border: 1px solid rgba(31,98,144,0.2);
+            backdrop-filter: blur(4px);
+        }
+
+        .extra-note i {
+            font-size: 1.5rem;
+            color: #1f6290;
+        }
+
+        /* micro animations */
+        .animate-on-load {
+            animation: slideUp 0.7s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* responsive */
+        @media (max-width: 950px) {
+            .split-layout {
+                grid-template-columns: 1fr;
+            }
+            .main-title {
+                font-size: 2.3rem;
+            }
+            .glass-panel {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .input-row {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            .badge {
+                font-size: 0.8rem;
+            }
+            .main-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="contact-wrapper">
+    <div class="glass-panel animate-on-load">
+        <!-- badge + headline -->
+        <div class="headline-badge">
+            <span class="badge"><i class="fas fa-water"></i> support & sales</span>
+            <span class="badge" style="background:#2c7bb6;"><i class="fas fa-clock"></i> 24/7 response</span>
+        </div>
+        <h1 class="main-title">Let’s talk clean<br><span style="font-size:2rem; font-weight:400; background:none; -webkit-text-fill-color: #1f4a6e;">industrial precision starts here</span></h1>
+        <div class="description">
+            <i class="fas fa-quote-left" style="margin-right:6px; opacity:0.6;"></i> 
+            From general enquiries to complex cleaning challenges — our team is ready. Tell us your requirements and we’ll guide you to the right solution.
+        </div>
+
+        <!-- main split -->
+        <div class="split-layout">
+            <!-- LEFT: modern form -->
+            <div class="form-card animate-on-load delay-1">
+                <form>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label><i class="far fa-user"></i> First name <span class="required-star">*</span></label>
+                            <input type="text" placeholder="Alex" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="far fa-user"></i> Last name <span class="required-star">*</span></label>
+                            <input type="text" placeholder="River" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="far fa-envelope"></i> Email address <span class="required-star">*</span></label>
+                        <input type="email" placeholder="a.river@industry.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-phone-alt"></i> Phone number</label>
+                        <input type="tel" placeholder="+91 98765 43210">
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label><i class="fas fa-industry"></i> Industry</label>
+                            <select>
+                                <option value="" disabled selected>Select industry</option>
+                                <option>Automotive</option>
+                                <option>Aerospace</option>
+                                <option>Medical / Pharma</option>
+                                <option>Food processing</option>
+                                <option>Electronics</option>
+                                <option>Metalworking</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fas fa-microchip"></i> Product interest</label>
+                            <select>
+                                <option value="" disabled selected>Select product</option>
+                                <option>Aqueous washer</option>
+                                <option>Solvent degreaser</option>
+                                <option>Ultrasonic cleaner</option>
+                                <option>Spray cabinet</option>
+                                <option>Custom line</option>
+                                <option>Service / parts</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-pencil-alt"></i> Project details</label>
+                        <textarea placeholder="Cleaning challenges, volume, expectations … "></textarea>
+                    </div>
+
+                    <!-- consent block with exact message -->
+                    <div class="consent-modern">
+                        <div class="checkbox-flex">
+                            <input type="checkbox" id="consentNew">
+                            <label for="consentNew"><strong style="color:#0d3f62;">I agree to receive communications from Aqua Clean Systems.</strong> <span style="display:inline; font-weight:300;">(optional)</span></label>
+                        </div>
+                        <div class="privacy-short">
+                            <i class="fas fa-lock" style="margin-right:4px;"></i> We respect your privacy — only used to manage your inquiry. From time to time we may share relevant industrial cleaning updates. You can opt out anytime.
+                        </div>
+                    </div>
+
+                    <button class="submit-btn" type="submit">Send your inquiry <i class="fas fa-arrow-right"></i></button>
+                </form>
+            </div>
+
+            <!-- RIGHT: contact info & MAP (bold) -->
+            <div class="info-highlight animate-on-load delay-2">
+                <div class="address-block">
+                    <!-- address row -->
+                    <div class="info-row">
+                        <div class="icon-bubble"><i class="fas fa-map-marked-alt"></i></div>
+                        <div class="info-content">
+                            <strong>Aqua Clean systems Pvt.Ltd.</strong>
+                            <p>Gat No. 94/1, Jyotiba Nagar, Talawade,<br>Pune 411062. (Maharashtra, India)</p>
+                        </div>
+                    </div>
+                    <!-- company no -->
+                    <div class="info-row">
+                        <div class="icon-bubble"><i class="fas fa-building"></i></div>
+                        <div class="info-content">
+                            <strong>Company registration</strong>
+                            <p>14230209  |  CIN: U74120PN2022PTC142309</p>
+                        </div>
+                    </div>
+                    <!-- contact mail / phone (extra) -->
+                    <div class="info-row">
+                        <div class="icon-bubble"><i class="fas fa-at"></i></div>
+                        <div class="info-content">
+                            <strong>Email & phone</strong>
+                            <p>contact@aquacleansystems.in  |  +91 20 6789 1234</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- company badge for fun -->
+                <span class="company-badge"><i class="fas fa-check-circle" style="color:#1f6290;"></i> ISO 9001:2025 · Made in India</span>
+
+                <!-- interactive map (modern card) -->
+                <div class="map-box">
+                    <!-- openstreetmap exact region: Jyotiba Nagar, Talawade, Pune (approx) -->
+                    <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=73.7830%2C18.6720%2C73.7980%2C18.6870&amp;layer=transportmap&amp;marker=18.6795%2C73.7905" allowfullscreen loading="lazy" title="Aqua Clean Systems location map"></iframe>
+                </div>
+
+                <!-- extra note with privacy reminder -->
+                <div class="extra-note">
+                    <i class="fas fa-shield-heart"></i>
+                    <span>Your information is protected. We’ll respond within one business day.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- bottom note (original text: contact us, but we add small animation) -->
+        <div style="margin-top: 2.5rem; display: flex; justify-content: center;">
+            <span style="background: rgba(31,98,144,0.1); padding: 0.7rem 2rem; border-radius: 60px; color: #1f4a6e; font-weight: 400; backdrop-filter: blur(4px); border: 1px solid white;">
+                <i class="fas fa-droplet" style="color:#1f6290;"></i> Aqua Clean Systems – pure performance
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- tiny script for dynamic year (optional) but not needed, just for effect -->
+<script>
+    (function() {
+        // just to add a subtle dynamic element (no functionality needed)
+        console.log("aqua clean systems – contact page loaded");
+    })();
+</script>
+</body>
+</html>

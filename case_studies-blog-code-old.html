@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>case studies</title>
+    <!--favicon icon-->
+    <link rel="icon" href="IMAGE/f-logo.png" type="image/png" sizes="16x16" />
+    <!-- Google Fonts (Montserrat + Mukta) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Mukta:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <script
+      src="https://code.jquery.com/jquery-3.7.1.min.js"
+      integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+      crossorigin="anonymous"
+    ></script>
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="stylesheet" href="CSS/responsive.css" />
+    <!-- Main JS -->
+    <script src="JS/script.js" defer></script>
+
+    <style>
+      .blog-section {
+        background: #e9f5fd;
+      }
+
+      /* *, ::after, ::before {
+          box-sizing: border-box;
+      } */
+      .featured-blog {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        cursor: pointer;
+        height: 620px;
+        height: -webkit-fill-available;
+      }
+      .featured-blog:hover img {
+        transform: scale(1.08);
+      }
+      .blog-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+      }
+      .read-more:hover {
+        letter-spacing: 1px;
+      }
+      .cblog-card:hover .cblog-img img {
+        transform: scale(1.08);
+      }
+      .cblog-card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      }
+      .featured-blog img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+      .featured-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        padding: 30px;
+        background: linear-gradient(
+          to top,
+          rgba(0, 0, 0, 0.8),
+          rgba(0, 0, 0, 0.1)
+        );
+        color: #fff;
+        transition: 0.4s ease;
+      }
+      .blog-card {
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+      .blog-card img {
+        width: 40%;
+        object-fit: cover;
+      }
+      .blog-content {
+        padding: 20px;
+        width: 60%;
+      }
+      .blog-content h5 {
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .blog-content .date {
+        font-size: 14px;
+        color: #777;
+      }
+      .read-more {
+        display: inline-block;
+        margin-top: 10px;
+        color: #1fbeef;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .cblog-section {
+        padding: 80px 0;
+        background: #ffffff;
+      }
+      .cblog-title {
+        font-weight: 700;
+        color: #2c2c2c;
+      }
+      .cblog-title span {
+        color: #1aa0c8;
+      }
+      .cblog-card {
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        height: 100%;
+        transition: all 0.4s ease;
+        cursor: pointer;
+        position: relative;
+      }
+      .cblog-img {
+        overflow: hidden;
+      }
+      .cblog-content {
+        padding: 38px;
+      }
+      .cblog-img img {
+        transition: transform 0.5s ease;
+      }
+
+      .cblog-img img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+      }
+      .case-studies-heading {
+        margin: 0px 0px 50px;
+      }
+      .second-row {
+        margin: 50px 0px 30px 0px;
+      }
+      .cblog-tags {
+        margin: 15px 0 8px;
+      }
+      .cblog-tag-news {
+        background: #fff1e5;
+        color: #f7941d;
+      }
+      .cblog-tag-inspo {
+        background: #e8f4f9;
+        color: #1aa0c8;
+      }
+      .cblog-tag {
+        font-size: 12px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-right: 6px;
+        display: inline-block;
+      }
+      .featured-overlay .date {
+        font-size: 14px;
+        opacity: 0.8;
+      }
+      .featured-overlay .desc {
+        font-size: 15px;
+        margin-top: 10px;
+      }
+      .cblog-content h6 {
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .cblog-content p {
+        font-size: 14px;
+        color: #6c757d;
+        line-height: 1.6;
+      }
+      .cblog-author {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 15px;
+        font-size: 13px;
+        color: #6c757d;
+      }
+      .cblog-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid #ddd;
+        position: relative;
+      }
+      .cblog-avatar img {
+        position: absolute;
+        width: 25px;
+        height: auto;
+        left: 3px;
+        top: 1px;
+      }
+    </style>
+  </head>
+
+  <body class="about-Bg">
+    <!-- ================= HEADER TOP ================= -->
+    <section class="header-top">
+      <div class="container">
+        <div class="top-bar">
+          <!-- Social Icons -->
+          <div class="social-icons">
+            <a href="#" class="facebook" title="Facebook">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="instagram" title="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="linkedin" title="LinkedIn">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="twitter" title="Twitter/X">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="youtube" title="YouTube">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+          <!-- Contact Info -->
+          <div class="top-contact-info">
+            <div class="contact-item">
+              <i class="fas fa-phone-alt"></i>
+              <span>+91 94220 05642</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>Info@Aquaclean.Co.In</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- =================END HEADER TOP ================= -->
+
+    <!-- ================= HEADER / NAV ================= -->
+    <section class="logosection">
+      <div class="container">
+        <header class="header">
+          <div class="logo-container">
+            <div class="logo">
+              <a href="index.html"
+                ><img src="./IMAGE/Aqua logo.png" alt="Aquaclean Logo"
+              /></a>
+            </div>
+          </div>
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+          <ul class="nav-menu" id="navMenu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="has-dropdown">
+              <a href="products.html">
+                Products
+                <span class="dropdown-indicator"
+                  ><i class="fas fa-chevron-down"></i
+                ></span>
+              </a>
+              <ul class="dropdown-menu products-dropdown">
+                <div class="mega-menu-column">
+                  <!-- <h4>Industrial Solutions</h4> -->
+                  <li>
+                    <a href="roto_clean_spray_washers.html"
+                      >Roto Clean Spray Washers</a
+                    >
+                  </li>
+                  <li>
+                    <a href="roto_cabinet_washers.html">Roto Cabinet Washers</a>
+                  </li>
+                  <li>
+                    <a href="roto_flood_immersion.html"
+                      >Roto Flood Immersion & Spray Washers</a
+                    >
+                  </li>
+                  <li>
+                    <a href="carousel_spray_washers.html"
+                      >Carousel Spray Washers</a
+                    >
+                  </li>
+                  <li><a href="conveyor_washers.html">Conveyor Washers</a></li>
+                  <li><a href="aqua_prime.html">Aqua Prime</a></li>
+                  <li>
+                    <a href="spray_pretreatment_washers.html"
+                      >Spray Pretreatment Washers</a
+                    >
+                  </li>
+                  <li>
+                    <a href="ultrasonic_parts_cleaning_machines.html"
+                      >Ultrasonic Parts Cleaning Machines</a
+                    >
+                  </li>
+                  <li><a href="bin_washers.html">Bin/Tray Washers</a></li>
+                  <li>
+                    <a href="special_purpose_cleaning_machines.html"
+                      >Special Purpose Cleaning Machines</a
+                    >
+                  </li>
+                </div>
+              </ul>
+            </li>
+            <li><a href="capabilities.html">Capabilities</a></li>
+            <li><a href="sectors.html">Sectors</a></li>
+            <li class="has-dropdown"><a href="no-page.html"> Gallery</a></li>
+            <li><a href="no-page.html">Our Clients</a></li>
+            <li><a href="no-page.html">Case Studies</a></li>
+            <li><a href="no-page.html">Blog</a></li>
+            <li>
+              <a href="contact_us.html" class="contact-btn">Contact Us</a>
+            </li>
+          </ul>
+        </header>
+      </div>
+    </section>
+    <!-- =================END HEADER / NAV ================= -->
+    <section class="ab-banner-container">
+      <div class="p-banner">
+        <div class="all-banner-overlay">
+          <img src="./IMAGE/case-studies-banner.webp" class="banner-img" />
+        </div>
+        <div class="p-banner-content container">
+          <!-- Main heading -->
+          <h1 class="p-banner-heading">case studies</h1>
+        </div>
+      </div>
+    </section>
+    <!-- =======================start-case-studies-body====================== -->
+    <section class="blog-section py-5">
+      <div class="container">
+        <!-- Heading -->
+        <div class="row">
+          <div class="col-12 case-studies-heading">
+            <h1 class="ab-main-heading our-core-values-heading-line">
+              Recent <span style="display: inline-block">Case Studies</span>
+            </h1>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Left Featured Blog -->
+          <div class="col-lg-7">
+            <div class="featured-blog">
+              <img src="./IMAGE/recent1.webp" alt="Eagle Hills" />
+              <div class="featured-overlay">
+                <h3>aqua clean</h3>
+                <p class="date">January 20, 2026</p>
+                <p class="desc">
+                  Automotive Component Cleaning – Rotary Basket Washing Machine
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side Blogs -->
+          <div class="col-lg-5">
+            <div class="blog-card d-flex mb-4">
+              <img src="./IMAGE/recent2.webp" alt="" />
+              <div class="blog-content">
+                <h5>Precision Parts Cleaning – Ultrasonic Cleaning System</h5>
+                <p class="date">November 20, 2026</p>
+                <a href="#" class="read-more">Read More →</a>
+              </div>
+            </div>
+
+            <div class="blog-card d-flex mb-4">
+              <img src="./IMAGE/recent2.webp" alt="" />
+              <div class="blog-content">
+                <h5>
+                  Continuous Production Cleaning – Conveyorised Washing Machine
+                </h5>
+                <p class="date">November 20, 2026</p>
+                <a href="#" class="read-more">Read More →</a>
+              </div>
+            </div>
+
+            <div class="blog-card d-flex">
+              <img src="./IMAGE/recent2.webp" alt="" />
+              <div class="blog-content">
+                <h5>
+                  Heavy Industrial Parts Cleaning – Crankcase Cleaning Machine
+                </h5>
+                <p class="date">November 20, 2026</p>
+                <a href="#" class="read-more">Read More →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="second-row">
+          <!-- Blog Cards -->
+          <div class="row g-4">
+            <!-- Card 1 -->
+            <div class="col-lg-4 col-md-6">
+              <div class="cblog-card">
+                <div class="cblog-img">
+                  <img src="./IMAGE/blog1.webp" alt="" />
+                </div>
+                <div class="cblog-content">
+                  <div class="cblog-tags">
+                    <span class="cblog-tag cblog-tag-news">Challenges</span>
+                    <span class="cblog-tag cblog-tag-inspo"
+                      >Solution Provided
+                    </span>
+                  </div>
+                  <h6>
+                    Customized Cleaning System for Industrial Manufacturing
+                  </h6>
+                  <p>
+                    Aqua Clean Systems designed a tailor-made multi-stage
+                    cleaning machine customized to meet the client’s specific
+                    production requirements.
+                  </p>
+                  <div class="cblog-author">
+                    <div class="cblog-avatar">
+                      <img src="./IMAGE/Aqua logo.png" />
+                    </div>
+                    <div>
+                      <strong>aqua clean</strong><br />
+                      Updated on : 22Dec 2025
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-lg-4 col-md-6">
+              <div class="cblog-card">
+                <div class="cblog-img">
+                  <img src="./IMAGE/blog1.webp" alt="" />
+                </div>
+                <div class="cblog-content">
+                  <div class="cblog-tags">
+                    <span class="cblog-tag cblog-tag-news">Challenges</span>
+                    <span class="cblog-tag cblog-tag-inspo"
+                      >Solution Provided
+                    </span>
+                  </div>
+                  <h6>Automotive & Precision Manufacturing</h6>
+                  <p>
+                    Aqua Clean Systems introduced Aqua Prime – an Advanced
+                    Precision Cleaning System designed to meet high cleanliness
+                    standards required by modern manufacturing industries.
+                  </p>
+                  <div class="cblog-author">
+                    <div class="cblog-avatar">
+                      <img src="./IMAGE/Aqua logo.png" />
+                    </div>
+                    <div>
+                      <strong>aqua clean</strong><br />
+                      Updated on : 22Dec 2025
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-lg-4 col-md-6">
+              <div class="cblog-card">
+                <div class="cblog-img">
+                  <img src="./IMAGE/blog1.webp" alt="" />
+                </div>
+                <div class="cblog-content">
+                  <div class="cblog-tags">
+                    <span class="cblog-tag cblog-tag-news">Challenges</span>
+                    <span class="cblog-tag cblog-tag-inspo"
+                      >Solution Provided
+                    </span>
+                  </div>
+                  <h6>Roto Cab Spray Washing Machine</h6>
+                  <p>
+                    Aqua Clean Systems installed the Roto Cab Spray Washing
+                    Machine, a robust and efficient cleaning solution designed
+                    for industrial component washing.
+                  </p>
+                  <div class="cblog-author">
+                    <div class="cblog-avatar">
+                      <img src="./IMAGE/Aqua logo.png" />
+                    </div>
+                    <div>
+                      <strong>aqua clean</strong><br />
+                      Updated on : 22Dec 2025
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- <section class="cblog-section">
+      <div class="container">
+        
+        <div class="row mb-5">
+          <div class="col-lg-6">
+            <h2 class="cblog-title">
+              Let’s make your <br />
+              <span>Client Blog</span>
+            </h2>
+          </div>
+        </div>
+
+        
+        <div class="row g-4">
+          
+          <div class="col-lg-4 col-md-6">
+            <div class="cblog-card">
+              <div class="cblog-img">
+                <img src="./IMAGE/blog1.webp" alt="" />
+              </div>
+              <div class="cblog-content">
+                <div class="cblog-tags">
+                  <span class="cblog-tag cblog-tag-news">Challenges</span>
+                  <span class="cblog-tag cblog-tag-inspo"
+                    >Solution Provided
+                  </span>
+                </div>
+                <h6>
+                  Digitizing Development Authority Approvals with End-to-End
+                  PMIS Automation
+                </h6>
+                <p>
+                  There are many variations of passages of Lorem Ipsum
+                  available, but the majority have suffered.
+                </p>
+                <div class="cblog-author">
+                  <div class="cblog-avatar"></div>
+                  <div>
+                    <strong>Auxai</strong><br />
+                    Updated on : 22Dec 2025
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="cblog-card">
+              <div class="cblog-img">
+                <img src="./IMAGE/blog1.webp" alt="" />
+              </div>
+              <div class="cblog-content">
+                <div class="cblog-tags">
+                  <span class="cblog-tag cblog-tag-news">Challenges</span>
+                  <span class="cblog-tag cblog-tag-inspo"
+                    >Solution Provided
+                  </span>
+                </div>
+                <h6>
+                  Improving Project Execution and Data Accuracy Through Oracle
+                  Unifier Migration
+                </h6>
+                <p>
+                  There are many variations of passages of Lorem Ipsum
+                  available, but the majority have suffered.
+                </p>
+                <div class="cblog-author">
+                  <div class="cblog-avatar"></div>
+                  <div>
+                    <strong>Auxai</strong><br />
+                    Updated on : 22Dec 2025
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+    
+          <div class="col-lg-4 col-md-6">
+            <div class="cblog-card">
+              <div class="cblog-img">
+                <img src="./IMAGE/blog1.webp" alt="" />
+              </div>
+              <div class="cblog-content">
+                <div class="cblog-tags">
+                  <span class="cblog-tag cblog-tag-news">Challenges</span>
+                  <span class="cblog-tag cblog-tag-inspo"
+                    >Solution Provided
+                  </span>
+                </div>
+                <h6>
+                  Standardizing Project Delivery Across a Multi-Billion-Riyal
+                  Development Portfolio
+                </h6>
+                <p>
+                  There are many variations of passages of Lorem Ipsum
+                  available, but the majority have suffered.
+                </p>
+                <div class="cblog-author">
+                  <div class="cblog-avatar"></div>
+                  <div>
+                    <strong>Auxai</strong><br />
+                    Updated on : 22Dec 2025
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- =======================end-case-studies-body====================== -->
+    <!-- ==============Lead Generation Section============= -->
+    <section class="cta-section">
+      <div class="cta-container">
+        <div class="cta-grid">
+          <!-- Text Box -->
+          <div class="cta-text">
+            <span class="cta-subtitle">Looking for an</span>
+            <h2>Industry-Specific Cleaning Solution?</h2>
+          </div>
+          <!-- Button Box -->
+          <div class="cta-buttons">
+            <!-- <a href="#" class="btn-outline">Contact our experts</a> -->
+            <a href="#" class="cta-button"> Contact our experts </a>
+            <a href="#" class="cta-button"
+              ><i class="fas fa-download"></i> DOWNLOAD CATALOGUE</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==============END Lead Generation Section============= -->
+    <!-- ================= FOOTER ================= -->
+    <section>
+      <!-- <div class="footer" style="position: relative; width: 100%; background: url('./IMAGE/footer\ bg.png');"> -->
+      <div class="footer">
+        <!-- Chat Icon -->
+        <div class="chat-icon">
+          <a href="#" class="chat-float chat-gradient">
+            <i class="fas fa-comment-dots"></i>
+          </a>
+        </div>
+
+        <div class="footer-overlay container">
+          <div class="logo-cont">
+            <img src="./IMAGE/footer logo.png" alt="logo" />
+            <div class="footer-container">
+              <!-- LEFT -->
+              <div class="footer-about">
+                <p class="details">
+                  20+ years of engineering excellence delivering
+                  high-performance industrial cleaning systems. A
+                  state-of-the-art Pune facility building export-ready solutions
+                  that meet global standards. Empowering industries with
+                  cleaner, safer, and more efficient operations—backed by strong
+                  support.
+                </p>
+
+                <!-- Social Icons (just below subheading) -->
+              </div>
+
+              <!-- MIDDLE -->
+              <div class="footer-links">
+                <h3>Navigation</h3>
+                <ul>
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="about.html">About</a></li>
+                  <li><a href="Products.html">Products</a></li>
+                  <li><a href="sectors.html">Sectors</a></li>
+                  <li><a href="capabilities.html">Capabilities</a></li>
+                  <li><a href="our_clients.html">Our Clients</a></li>
+                  <li><a href="case_studies.html">Case Studies</a></li>
+                  <li><a href="gallery.html">Gallery</a></li>
+                  <li><a href="blog.html">Blog</a></li>
+                  <li><a href="contact_us.html">Contact Us</a></li>
+                </ul>
+              </div>
+              <!-- MIDDLE -->
+              <div class="footer-links">
+                <h3>Follow Us</h3>
+                <ul>
+                  <li><a href="#">LinkedIn</a></li>
+                  <li><a href="#">Instagram</a></li>
+                  <li><a href="#">YouTube</a></li>
+                </ul>
+              </div>
+
+              <!-- RIGHT -->
+              <div class="official-info">
+                <h3>Official info</h3>
+                <div class="info-item">
+                  <i class="fas fa-map-marker-alt info"></i>
+                  <span>
+                    Plot No. PAP-V-62, MIDC Chakan (Phase II), Vasuli, Khed,
+                    Pune 410501
+                  </span>
+                </div>
+
+                <div class="info-item">
+                  <i class="fas fa-envelope info"></i>
+                  <span>info@aquaclean.co.in</span>
+                </div>
+
+                <div class="info-item">
+                  <i class="fas fa-phone-alt info"></i>
+                  <span>+91 94220 05642</span>
+                </div>
+              </div>
+            </div>
+            <div class="social-icons">
+              <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="linkedin"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="youtube"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <div class="copy-right">
+              Copyright © 2025 by Aqua Clean Systems Pvt.Ltd.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>

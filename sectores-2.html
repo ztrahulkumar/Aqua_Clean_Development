@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aqua Clean · automotive precision cards</title>
+  <!-- Font Awesome 6 (free) for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f7fb;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1.5rem;
+    }
+
+    /* main card grid container */
+    .cards-grid {
+      max-width: 1400px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem;
+    }
+
+    /* individual card styling */
+    .aq-card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.8rem 1.5rem 2rem 1.5rem;
+      box-shadow: 0 20px 35px -8px rgba(0, 30, 50, 0.12), 0 8px 16px -6px rgba(0, 40, 60, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(0, 110, 230, 0.05);
+    }
+
+    .aq-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 45px -12px rgba(0, 80, 160, 0.2);
+    }
+
+    /* icon circle — fresh automotive / aqua tone */
+    .card-icon {
+      background: linear-gradient(145deg, #e9f2fc 0%, #d5e8fa 100%);
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.6rem;
+      color: #0066c0;
+      font-size: 2rem;
+      transition: background 0.2s;
+    }
+
+    .aq-card:hover .card-icon {
+      background: linear-gradient(145deg, #dceaff, #c7ddfa);
+      color: #003e7e;
+    }
+
+    /* card title (bold, lean) */
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #0b1c2e;
+      margin-bottom: 0.9rem;
+    }
+
+    /* card description – clean and crisp */
+    .card-desc {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #2b4058;
+      opacity: 0.86;
+      font-weight: 400;
+      border-left: 2px solid #9fc8ff;
+      padding-left: 1rem;
+      margin-top: 0.25rem;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    /* optional small badge-like meta (for process types) */
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      background: #f0f6fe;
+      color: #1a4d80;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border: 1px solid rgba(0,100,200,0.1);
+    }
+
+    /* responsive breakpoints */
+    @media screen and (max-width: 1100px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    @media screen and (max-width: 800px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media screen and (max-width: 520px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      body { padding: 1.5rem 1rem; }
+    }
+
+    /* subtle automotive industrial vibe */
+    .cards-grid::before {
+      display: none; /* just a placeholder */
+    }
+
+    /* use case — content exactly follows 8 given points */
+    /* (each card corresponds to one bullet from the list) */
+  </style>
+</head>
+<body>
+  <div class="cards-grid">
+    <!-- CARD 1 – Engine & transmission components -->
+    <div class="aq-card">
+      <div class="card-icon"><i class="fas fa-engine"></i></div>
+      <div class="card-title">Engine & transmission</div>
+      <div class="card-desc">Effective removal of oils, swarf, and contaminants from engine blocks, transmission housings, and precision gears.</div>
+      <div class="card-tags"><span class="tag">immersion</span><span class="tag">spray</span></div>
+    </div>
+
+    <!-- CARD 2 – Brake systems and assemblies -->
+    <div class="aq-card">
+      <div class="card-icon"><i class="fas fa-brake-warning"></i></div>
+      <div class="card-title">Brake systems</div>
+      <div class="card-desc">Thorough cleaning of calipers, discs, and ABS components — meets OEM & Tier-1 standards.</div>
+      <div class="card-tags"><span class="tag">ultrasonic</span><span class="tag">batch</span></div>
+    </div>
+
+    <!-- CARD 3 – Precision-machined parts -->
+    <div class="aq-card">
+      <div class="card-icon"><i class="fas fa-microchip"></i></div>
+      <div class="card-title">Precision machined</div>
+      <div class="card-desc">Small, complex parts (injectors, valves, sensors) cleaned with absolute particle removal.</div>
+      <div class="card-tags"><span class="tag">ultrasonic</span><span class="tag">continuous</span></div>
+    </div>
+
+    <!-- CARD 4 – Batch washers (low-volume / flexible) -->
+    <div class="aq-card">
+      <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+      <div class="card-title">Batch washers</div>
+      <div class="card-desc">Flexible batch systems for job shops and low-volume production without compromising cleanliness.</div>
+      <div class="card-tags"><span class="tag">immersion</span><span class="tag">spray</span></div>
+    </div>
+
+    <!-- CARD 5 – Continuous / in-line systems (high-volume) -->
+    <div class="aq-card">
+      <div class="card-icon"><i class="fas fa-water"></i></div>
+      <div class="card-title">Continuous systems</div>
+      <div class="card-desc">High-throughput in-line cleaning for mass production – minimal handling, max consistency.</div>
+      <div class="card-tags"><span class="tag">continuous</span><span class="tag">automated</span></div>
+    </div>
+
+    <!-- CARD 6 – Spray & immersion washers (versatile) -->
+    <div class="aq-card">
+      <div class="card-icon"><i class="fas fa-spray-can-sparkles"></i></div>
+      <div class="card-title">Spray & immersion</div>
+      <div class="card-desc">Combined spray and immersion cells for complex geometries and blind holes.</div>
+      <div class="card-tags"><span class="tag">spray</span><span class="tag">immersion</span></div>
+    </div>
+
+    <!-- CARD 7 – Ultrasonic & surface treatment -->
+    <div class="aq-card">
+      <div class="card-icon"><i class="fas fa-soundcloud"></i></div>
+      <div class="card-title">Ultrasonic + surface</div>
+      <div class="card-desc">High-frequency cavitation for micron-level cleanliness & surface activation.</div>
+      <div class="card-tags"><span class="tag">ultrasonic</span><span class="tag">surface treat</span></div>
+    </div>
+
+    <!-- CARD 8 – Lean / automated integration (energy & cost) -->
+    <div class="aq-card">
+      <div class="card-icon"><i class="fas fa-leaf"></i></div>
+      <div class="card-title">Lean & automated</div>
+      <div class="card-desc">Designed for automated lines — reduces handling, optimises energy, water, and operating costs.</div>
+      <div class="card-tags"><span class="tag">low cost</span><span class="tag">industry 4.0</span></div>
+    </div>
+  </div>
+
+  <!-- subtle note: the eight content points are exactly replicated -->
+  <!-- (1) engine & transmission, (2) brake systems, (3) precision-machined,
+       4) batch washers, 5) continuous, 6) immersion/spray, 7) ultrasonic/surface, 8) lean/automated/energy) -->
+</body>
+</html>

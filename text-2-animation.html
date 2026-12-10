@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .reveal-section{
+  height:1500px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.wipe-text{
+  position:relative;
+  display:inline-block;
+  font-size:48px;
+  font-weight:700;
+  color:#111;
+  overflow:hidden;
+  opacity:0;
+}
+
+/* Rectangle overlay */
+.wipe-text::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:0%;
+  height:100%;
+  background:#00c2a8;
+  z-index:2;
+}
+
+/* Animation Trigger */
+.wipe-text.animate{
+  opacity:1;
+}
+
+.wipe-text.animate::before{
+  animation:boxWipe 1.6s ease forwards;
+}
+
+/* Rectangle Animation */
+@keyframes boxWipe{
+  0%{
+    width:0%;
+    left:0;
+  }
+  50%{
+    width:100%;
+    left:0;
+  }
+  100%{
+    width:0%;
+    left:100%;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <section class="reveal-section">
+  <h1 class="wipe-text">Simplifying Complex</h1>
+</section>
+<script>
+const section = document.querySelector(".reveal-section");
+const text = document.querySelector(".wipe-text");
+
+const observer = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      text.classList.add("animate");
+      observer.unobserve(section); // animation sirf ek baar chale
+    }
+  });
+},{ threshold:0.6 });
+
+observer.observe(section);
+</script>
+
+</body>
+</html>

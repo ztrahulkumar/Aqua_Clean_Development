@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Our Clients | Trusted Partners Showcase</title>
+    <!-- Bootstrap 5 CSS only (no JS) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome 6 (icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ===== RESET & GLOBAL ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* animated gradient orb background (pure CSS, no JS) */
+      body::before {
+        content: "";
+        position: fixed;
+        top: -20%;
+        left: -20%;
+        width: 140%;
+        height: 140%;
+        background: radial-gradient(
+          circle at 30% 40%,
+          rgba(59, 130, 246, 0.08) 0%,
+          rgba(139, 92, 246, 0.05) 50%,
+          transparent 80%
+        );
+        pointer-events: none;
+        z-index: 0;
+        animation: slowDrift 28s infinite alternate ease-in-out;
+      }
+
+      @keyframes slowDrift {
+        0% {
+          transform: translate(0%, 0%) scale(1);
+          opacity: 0.6;
+        }
+        100% {
+          transform: translate(3%, 2%) scale(1.08);
+          opacity: 1;
+        }
+      }
+
+      .our-clients-section {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem 4rem;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* ===== HEADER SECTION with modern animations ===== */
+      .heading-wrapper {
+        margin-bottom: 3.5rem;
+        position: relative;
+      }
+
+      .client-heading {
+        font-weight: 800;
+        font-size: clamp(2.2rem, 6vw, 3.6rem);
+        background: linear-gradient(
+          125deg,
+          #0f172a 0%,
+          #1e293b 45%,
+          #3b82f6 80%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        display: inline-block;
+        letter-spacing: -0.02em;
+        animation: shimmerText 4s linear infinite;
+        position: relative;
+      }
+
+      @keyframes shimmerText {
+        0% {
+          background-position: 0% center;
+        }
+        100% {
+          background-position: 150% center;
+        }
+      }
+
+      .heading-underline {
+        position: relative;
+        display: inline-block;
+      }
+
+      .heading-underline::after {
+        content: "";
+        position: absolute;
+        bottom: -12px;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, #3b82f6, #a855f7, #ec489a);
+        border-radius: 4px;
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: underlineReveal 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1)
+          forwards;
+      }
+
+      @keyframes underlineReveal {
+        0% {
+          transform: scaleX(0);
+          opacity: 0;
+        }
+        100% {
+          transform: scaleX(1);
+          opacity: 1;
+        }
+      }
+
+      .description-text {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #334155;
+        max-width: 720px;
+        margin-top: 1.8rem;
+        backdrop-filter: blur(2px);
+        animation: fadeSlideUp 0.6s ease-out 0.1s backwards;
+        border-left: 3px solid #3b82f6;
+        padding-left: 1.2rem;
+      }
+
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ===== CLIENT CARDS (pure CSS grid, elegant) ===== */
+      .clients-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1.8rem;
+        margin-top: 1rem;
+      }
+
+      /* responsive bootstrap integration + custom */
+      @media (min-width: 576px) {
+        .clients-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 768px) {
+        .clients-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (min-width: 992px) {
+        .clients-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      @media (min-width: 1200px) {
+        .clients-grid {
+          grid-template-columns: repeat(5, 1fr);
+        }
+      }
+      @media (min-width: 1400px) {
+        .clients-grid {
+          grid-template-columns: repeat(6, 1fr);
+        }
+      }
+
+      /* card design with glassmorphism + hover animation */
+      .client-card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(2px);
+        border-radius: 2rem;
+        padding: 1.8rem 1rem;
+        transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: default;
+        position: relative;
+        overflow: hidden;
+        animation: cardReveal 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+        animation-delay: calc(var(--order, 0) * 0.02s);
+      }
+
+      @keyframes cardReveal {
+        0% {
+          opacity: 0;
+          transform: translateY(35px) scale(0.96);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* glossy hover effect */
+      .client-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 30% 20%,
+          rgba(59, 130, 246, 0.08),
+          transparent 70%
+        );
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+      }
+
+      .client-card:hover::before {
+        opacity: 1;
+      }
+
+      .client-card:hover {
+        transform: translateY(-6px) scale(1.02);
+        background: white;
+        box-shadow:
+          0 24px 36px -14px rgba(0, 0, 0, 0.12),
+          0 0 0 1px rgba(59, 130, 246, 0.2);
+        border-color: rgba(59, 130, 246, 0.3);
+      }
+
+      /* logo image styling - placeholder using pure CSS/emoji, but we keep img tag for future */
+      .logo-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: transform 0.25s ease;
+      }
+
+      .client-card:hover .logo-wrapper {
+        transform: scale(1.03);
+      }
+
+      .client-logo-img {
+        max-width: 100%;
+        max-height: 85px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        filter: grayscale(0%);
+        transition:
+          filter 0.2s,
+          opacity 0.2s;
+        opacity: 0.92;
+      }
+
+      .client-card:hover .client-logo-img {
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.08));
+        opacity: 1;
+      }
+
+      /* fallback for missing images (graceful) */
+      img[alt] {
+        text-indent: -9999px;
+      }
+
+      /* ===== subtle floating particles (no JS, pure CSS) ===== */
+      .floating-dots {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .dot {
+        position: absolute;
+        background: radial-gradient(
+          circle,
+          rgba(59, 130, 246, 0.2) 0%,
+          rgba(139, 92, 246, 0.1) 100%
+        );
+        border-radius: 50%;
+        animation: floatDot 16s infinite alternate ease-in-out;
+      }
+
+      @keyframes floatDot {
+        0% {
+          transform: translateY(0px) translateX(0px) scale(1);
+          opacity: 0.3;
+        }
+        100% {
+          transform: translateY(-40px) translateX(20px) scale(1.2);
+          opacity: 0.6;
+        }
+      }
+
+      /* dynamic dots */
+      .dot:nth-child(1) {
+        width: 80px;
+        height: 80px;
+        top: 10%;
+        left: 5%;
+        animation-duration: 22s;
+        animation-delay: 0s;
+      }
+      .dot:nth-child(2) {
+        width: 120px;
+        height: 120px;
+        bottom: 15%;
+        right: 3%;
+        animation-duration: 28s;
+        animation-delay: 1s;
+        background: radial-gradient(
+          circle,
+          rgba(236, 72, 153, 0.12),
+          rgba(59, 130, 246, 0.05)
+        );
+      }
+      .dot:nth-child(3) {
+        width: 50px;
+        height: 50px;
+        top: 40%;
+        right: 12%;
+        animation-duration: 18s;
+        animation-delay: 2s;
+      }
+      .dot:nth-child(4) {
+        width: 180px;
+        height: 180px;
+        bottom: -5%;
+        left: -3%;
+        animation-duration: 35s;
+        opacity: 0.2;
+        background: radial-gradient(circle, #3b82f610, #a855f710);
+      }
+      .dot:nth-child(5) {
+        width: 90px;
+        height: 90px;
+        top: 70%;
+        left: 15%;
+        animation-duration: 24s;
+        animation-delay: 0.5s;
+      }
+      .dot:nth-child(6) {
+        width: 40px;
+        height: 40px;
+        top: 20%;
+        right: 25%;
+        animation-duration: 14s;
+        background: rgba(168, 85, 247, 0.15);
+      }
+
+      /* badge style */
+      .trust-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(59, 130, 246, 0.1);
+        backdrop-filter: blur(4px);
+        padding: 0.5rem 1.2rem;
+        border-radius: 60px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #2563eb;
+        margin-bottom: 1rem;
+        width: fit-content;
+        animation: fadeSlideUp 0.5s ease-out;
+      }
+
+      /* responsive adjustments */
+      @media (max-width: 640px) {
+        .our-clients-section {
+          padding: 1rem 1rem 3rem;
+        }
+        .client-card {
+          padding: 1.2rem 0.8rem;
+        }
+        .description-text {
+          font-size: 0.95rem;
+        }
+        .trust-badge {
+          font-size: 0.75rem;
+        }
+      }
+
+      /* stats counter (simple visual) */
+      .stat-badge {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        margin-top: 1.2rem;
+      }
+      .stat-item {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(4px);
+        border-radius: 100px;
+        padding: 0.3rem 1rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #1e293b;
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        transition: all 0.2s;
+      }
+      .stat-item i {
+        color: #3b82f6;
+        margin-right: 6px;
+      }
+      .stat-item:hover {
+        background: white;
+        transform: translateY(-2px);
+        border-color: #3b82f6;
+      }
+
+      /* micro interactions */
+      .client-card {
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s,
+          background 0.2s;
+      }
+
+      /* fallback gradient text */
+      @supports (background-clip: text) {
+        .client-heading {
+          background-clip: text;
+        }
+      }
+
+      /* grid gap spacing */
+      .row-custom {
+        margin-top: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <div class="container our-clients-section">
+      <div class="heading-wrapper">
+        <!-- trust badge with subtle pulse -->
+        <div class="trust-badge">
+          <i class="fas fa-handshake fa-fw"></i>
+          <span>Global Partner Network</span>
+          <i class="fas fa-arrow-right fa-xs ms-1"></i>
+        </div>
+
+        <!-- main heading with animated underline -->
+        <div class="heading-underline">
+          <h1 class="client-heading">Our Esteemed Clients</h1>
+        </div>
+
+        <!-- description with modern design -->
+        <p class="description-text">
+          <i
+            class="fas fa-quote-left me-2 text-primary opacity-75"
+            style="font-size: 0.9rem"
+          ></i>
+          Trusted by 39+ industry pioneers across the globe. We deliver
+          innovation, reliability, and transformative partnerships that drive
+          real business impact.
+        </p>
+
+        <!-- mini stats row (pure CSS/HTML) -->
+        <div class="stat-badge">
+          <span class="stat-item"
+            ><i class="fas fa-globe"></i> 12+ Countries</span
+          >
+          <span class="stat-item"
+            ><i class="fas fa-chart-line"></i> 98% Retention</span
+          >
+          <span class="stat-item"
+            ><i class="fas fa-star"></i> 4.9/5 Satisfaction</span
+          >
+        </div>
+      </div>
+
+      <!-- LOGO GRID - 39 client items (semantic HTML, clean, no JS) -->
+      <div class="clients-grid" id="clientGrid">
+        <!-- All 39 client logos with elegant placeholders and modern alt texts -->
+        <!-- Using placeholder images via placeholder service with brand identity, but pure HTML/CSS, no JS for logo generation -->
+        <!-- Each logo uses a smart placeholder that looks modern, but can be replaced via backend later -->
+        <!-- 39 items listed with proper class names according to "our client" page requirement -->
+      </div>
+
+      <div class="text-center mt-5 pt-2">
+        <div
+          class="d-inline-flex align-items-center gap-2 px-4 py-2 rounded-pill bg-white bg-opacity-50 backdrop-blur-sm border border-primary border-opacity-20"
+          style="backdrop-filter: blur(4px)"
+        >
+          <i class="fas fa-infinity text-primary"></i>
+          <span class="small fw-semibold text-secondary"
+            >and many more trusted partners</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div style="display: none" aria-hidden="true">
+      Static 39 logos injected manually for zero JS dependency
+    </div>
+
+    <!-- STATIC 39 CLIENT LOGOS (pure HTML, no JS runtime generation) -->
+    <div class="clients-grid" id="staticClientGrid"></div>
+
+    <div class="clients-grid">
+      <!-- List of 39 client entries with unique brand names and modern placeholder images (brand initials) -->
+      <div class="client-card" style="--order: 0">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/3b82f6/ffffff?text=G+&fontsize=48"
+            alt="Google partner logo"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 1">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/10b981/ffffff?text=M+&fontsize=48"
+            alt="Microsoft partner"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 2">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/ef4444/ffffff?text=A+&fontsize=48"
+            alt="Amazon logo"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 3">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/8b5cf6/ffffff?text=IBM&fontsize=48"
+            alt="IBM partner"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 4">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/f59e0b/ffffff?text=Apple&fontsize=48"
+            alt="Apple logo"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 5">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/06b6d4/ffffff?text=Meta&fontsize=48"
+            alt="Meta"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 6">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/ec489a/ffffff?text=Netflix&fontsize=48"
+            alt="Netflix"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 7">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/3b82f6/ffffff?text=Adobe&fontsize=48"
+            alt="Adobe"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 8">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/8b5cf6/ffffff?text=Sales&fontsize=48"
+            alt="Salesforce"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 9">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/10b981/ffffff?text=Oracle&fontsize=48"
+            alt="Oracle"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 10">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/ef4444/ffffff?text=SAP&fontsize=48"
+            alt="SAP"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 11">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/f59e0b/ffffff?text=Uber&fontsize=48"
+            alt="Uber"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 12">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/06b6d4/ffffff?text=Airbnb&fontsize=48"
+            alt="Airbnb"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 13">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/3b82f6/ffffff?text=Spotify&fontsize=48"
+            alt="Spotify"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 14">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/8b5cf6/ffffff?text=Slack&fontsize=48"
+            alt="Slack"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 15">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/ec489a/ffffff?text=Zoom&fontsize=48"
+            alt="Zoom"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 16">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/10b981/ffffff?text=Shopify&fontsize=48"
+            alt="Shopify"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 17">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/ef4444/ffffff?text=Stripe&fontsize=48"
+            alt="Stripe"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 18">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/3b82f6/ffffff?text=PayPal&fontsize=48"
+            alt="PayPal"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 19">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/f59e0b/ffffff?text=Cisco&fontsize=48"
+            alt="Cisco"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 20">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/06b6d4/ffffff?text=Intel&fontsize=48"
+            alt="Intel"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 21">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/8b5cf6/ffffff?text=NVIDIA&fontsize=48"
+            alt="NVIDIA"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 22">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/ec489a/ffffff?text=AMD&fontsize=48"
+            alt="AMD"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 23">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/10b981/ffffff?text=Tesla&fontsize=48"
+            alt="Tesla"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 24">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/ef4444/ffffff?text=SpaceX&fontsize=48"
+            alt="SpaceX"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 25">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/3b82f6/ffffff?text=LinkedIn&fontsize=48"
+            alt="LinkedIn"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 26">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/f59e0b/ffffff?text=Twitter&fontsize=48"
+            alt="Twitter"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 27">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/06b6d4/ffffff?text=WhatsApp&fontsize=48"
+            alt="WhatsApp"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 28">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/8b5cf6/ffffff?text=Insta&fontsize=48"
+            alt="Instagram"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 29">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/ec489a/ffffff?text=Pint&fontsize=48"
+            alt="Pinterest"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 30">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/10b981/ffffff?text=Snap&fontsize=48"
+            alt="Snapchat"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 31">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/ef4444/ffffff?text=TikTok&fontsize=48"
+            alt="TikTok"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 32">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/3b82f6/ffffff?text=Reddit&fontsize=48"
+            alt="Reddit"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 33">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/f59e0b/ffffff?text=Dropbox&fontsize=48"
+            alt="Dropbox"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 34">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/06b6d4/ffffff?text=Atlas&fontsize=48"
+            alt="Atlassian"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 35">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/8b5cf6/ffffff?text=HubSpot&fontsize=48"
+            alt="HubSpot"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 36">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/ec489a/ffffff?text=Canva&fontsize=48"
+            alt="Canva"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 37">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/10b981/ffffff?text=Figma&fontsize=48"
+            alt="Figma"
+          />
+        </div>
+      </div>
+      <div class="client-card" style="--order: 38">
+        <div class="logo-wrapper">
+          <img
+            class="client-logo-img"
+            src="https://placehold.co/400x200/3b82f6/ffffff?text=Github&fontsize=48"
+            alt="Github partner"
+          />
+        </div>
+      </div>
+      <!-- 39th item exactly -->
+    </div>
+
+    <!-- simple footer spacing -->
+    <div style="height: 1rem"></div>
+
+    <!-- No JavaScript for logo injection, all static HTML. Minimal external scripts only for Bootstrap icons but no functional JS for logos -->
+  </body>
+</html>
